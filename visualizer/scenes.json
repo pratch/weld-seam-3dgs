@@ -1,0 +1,342 @@
+{
+  "default": "cir1_fused",
+  "scenes": {
+    "cir1_fused": {
+      "label": "cir1 · fused poses (2026-11-25)",
+      "scene_data": "cir1/scene_data.json",
+      "gt_dir": "cir1/gt_images",
+      "gt_rgb_seam_dir": "cir1/gt_rgb_seam",
+      "gt_label": "Ground Truth (D405, undistorted)",
+      "gt_depth_dir": "cir1/gt_depth",
+      "gt_depth_seam_dir": "cir1/gt_depth_seam",
+      "method_seams_json": "cir1/method_seams.json",
+      "oracle_seam_json": "cir1/oracle_seam.json",
+      "lidar_ply": "cir1/lidar_cloud.ply",
+      "pgsr_mesh_ply": "cir1/pgsr_mesh.ply",
+      "gt_depth_label": "Ground Truth Depth (D405, 55–95 mm)",
+      "depth_range_mm": [
+        55,
+        95
+      ],
+      "time_mode": "timestamp",
+      "frustum_size": 0.03,
+      "snap_target_dist": 0.075,
+      "models": [
+        {
+          "id": "pgsr_lidar_yoso",
+          "file": "cir1/pgsr_lidar_yoso.splat",
+          "label": "★ Final · PGSR + LiDAR depth + normal prior (top 350k · RGB-D-free)"
+        },
+        {
+          "id": "fused",
+          "file": "cir1/fused.splat",
+          "label": "3DGS · fused poses + undistorted (300k)"
+        },
+        {
+          "id": "2dgs_gsplat",
+          "file": "cir1/2dgs_gsplat.splat",
+          "label": "2DGS · gsplat official (450k · 0.91 mm depth)"
+        },
+        {
+          "id": "pgsr",
+          "file": "cir1/pgsr.splat",
+          "label": "PGSR · planar surfels (top 350k · 1.45 mm depth)"
+        },
+        {
+          "id": "2dgs_mcmc",
+          "file": "cir1/2dgs_mcmc.splat",
+          "label": "2DGS · legacy MCMC (300k · blurry)"
+        },
+        {
+          "id": "sunfaded",
+          "file": "cir1/sunfaded.splat",
+          "label": "SunFaded · neural active-light (300k)"
+        },
+        {
+          "id": "orig",
+          "file": "cir1/orig.splat",
+          "label": "3DGS · original poses, identity X (300k)"
+        }
+      ],
+      "methods": [
+        {
+          "id": "fused",
+          "label": "3DGS · fused poses + undistorted (25.05 dB)",
+          "default": true,
+          "render_dir": "cir1/renders_fused",
+          "depth_dir": "cir1/depth_fused",
+          "layout": "all_frames",
+          "title": "3DGS · fused poses",
+          "metrics": [
+            [
+              "PSNR",
+              "25.05 dB"
+            ],
+            [
+              "SSIM",
+              "0.868"
+            ],
+            [
+              "LPIPS",
+              "0.341"
+            ]
+          ],
+          "insight": "<strong>Fused camera poses:</strong> FAST-LIO2 anchored, D405 visual bundle adjustment with forward/return loop closures, corrected camera mount (robot inside the vessel) and re-timed exposures. Held-out forward↔return reprojection ≈ 1 px. Best RGB PSNR; remaining softness tracks LED glare and motion blur."
+        },
+        {
+          "id": "pgsr_lidar_yoso",
+          "label": "★ Final · PGSR + LiDAR + normal prior (RGB-D-free · 1.44 mm)",
+          "render_dir": "cir1/renders_pgsr_lidar_yoso",
+          "depth_dir": "cir1/depth_pgsr_lidar_yoso",
+          "depth_median_label": "Ray-Plane",
+          "layout": "all_frames",
+          "title": "PGSR + LiDAR + normal prior",
+          "metrics": [
+            [
+              "PSNR",
+              "23.49 dB"
+            ],
+            [
+              "SSIM",
+              "0.865"
+            ],
+            [
+              "LPIPS",
+              "0.321"
+            ],
+            [
+              "Depth MAE",
+              "1.44 mm"
+            ]
+          ],
+          "insight": "<strong>Final method (no RGB-D):</strong> official PGSR (1.2M planar surfels) supervised by sparse Livox Mid-360 LiDAR depth (λ=5) plus a single-line cosine monocular normal prior (YOSO-Normal, λ=0.05). Seam recall without the D405: 69.7% (V0) / 70.5% (V4), 79.7% V4 on held-out views, vs 41.5% for RGB-only PGSR. Depth shown is ray-plane; splat view is the top 350k surfels."
+        },
+        {
+          "id": "2dgs_gsplat",
+          "label": "2DGS · gsplat official (24.88 dB · LPIPS 0.293 · 0.91 mm)",
+          "render_dir": "cir1/renders_2dgs_gsplat",
+          "depth_dir": "cir1/depth_2dgs_gsplat",
+          "depth_median_dir": "cir1/depth_2dgs_gsplat_median",
+          "depth_median_label": "Median",
+          "layout": "all_frames",
+          "title": "2DGS · gsplat official",
+          "metrics": [
+            [
+              "PSNR",
+              "24.88 dB"
+            ],
+            [
+              "SSIM",
+              "0.876"
+            ],
+            [
+              "LPIPS",
+              "0.293"
+            ],
+            [
+              "Depth MAE",
+              "0.91 mm"
+            ]
+          ],
+          "insight": "<strong>Official gsplat 2DGS (744k surfels):</strong> Trained with gsplat's <code>simple_trainer_2dgs</code> (exact 1.38 mm 3-NN PCA-normal init, <code>DefaultStrategy</code> with <code>prune_opa=0.05</code>, close-standoff <code>global_scale=0.1</code>, ray-distortion + normal consistency + D405 depth). Best perceptual sharpness (LPIPS 0.293, SSIM 0.876, texture 0.53 vs PGSR 0.39) and sub-mm geometry (0.91 mm median / 0.88 mm mean MAE)."
+        },
+        {
+          "id": "pgsr",
+          "label": "PGSR · planar + multi-view (1.45 mm depth)",
+          "render_dir": "cir1/renders_pgsr",
+          "depth_dir": "cir1/depth_pgsr_mean",
+          "depth_median_dir": "cir1/depth_pgsr",
+          "depth_median_label": "Ray-Plane",
+          "layout": "all_frames",
+          "title": "PGSR · planar",
+          "metrics": [
+            [
+              "PSNR",
+              "21.30 dB"
+            ],
+            [
+              "SSIM",
+              "0.803"
+            ],
+            [
+              "Depth MAE",
+              "1.45 mm"
+            ]
+          ],
+          "insight": "<strong>PGSR (×10 scene scale):</strong> Trained on ×10-scaled metric poses to bypass diff-plane-rasterization's z ≤ 0.2 near-cull (unscaled back ÷10 for viewer). Sharp planar texture (0.39) and 1.45 mm unbiased ray-plane depth MAE."
+        },
+        {
+          "id": "2dgs_mcmc",
+          "label": "2DGS · legacy MCMC 300k (blurry: 12 mm pancakes)",
+          "render_dir": "cir1/renders_2dgs_mcmc",
+          "depth_dir": "cir1/depth_2dgs_mcmc",
+          "depth_median_dir": "cir1/depth_2dgs_mcmc_median",
+          "depth_median_label": "Median",
+          "layout": "all_frames",
+          "title": "2DGS · legacy MCMC",
+          "metrics": [
+            [
+              "PSNR",
+              "23.08 dB"
+            ],
+            [
+              "SSIM",
+              "0.816"
+            ],
+            [
+              "Depth MAE",
+              "0.52 mm"
+            ]
+          ],
+          "insight": "<strong>Legacy 2DGS-MCMC (buggy init):</strong> Earlier custom script initialized surfels at 10.95 mm via a 2,048-point subsampled KNN and ran MCMC without opacity/scale regularization, freezing 300k translucent 12 mm pancakes (texture ratio 0.07)."
+        },
+        {
+          "id": "sunfaded",
+          "label": "SunFaded · neural active-light (300k)",
+          "render_dir": "cir1/renders_sunfaded",
+          "depth_dir": "cir1/depth_sunfaded",
+          "layout": "all_frames",
+          "title": "SunFaded · fused poses",
+          "metrics": [
+            [
+              "PSNR",
+              "22.18 dB"
+            ],
+            [
+              "SSIM",
+              "0.813"
+            ],
+            [
+              "Texture",
+              "0.03"
+            ]
+          ],
+          "insight": "<strong>SunFaded:</strong> Even with 1 px fused poses, SunFaded's 16×16-tile neural shading module acts as a low-pass filter and collapses fine weld texture (8% of GT edge strength, 60.3 mm depth MAE)."
+        },
+        {
+          "id": "orig",
+          "label": "3DGS · original poses (identity X)",
+          "render_dir": "cir1/renders_orig",
+          "depth_dir": "cir1/depth_orig",
+          "layout": "all_frames",
+          "title": "3DGS · original poses",
+          "metrics": [
+            [
+              "PSNR",
+              "22.93 dB"
+            ],
+            [
+              "SSIM",
+              "0.804"
+            ],
+            [
+              "LPIPS",
+              "0.656"
+            ]
+          ],
+          "insight": "<strong>Original pipeline:</strong> FAST-LIO2 at header stamps with an identity camera-to-body extrinsic. Views disagree by tens of pixels, so 3DGS averages them into grey fog (render keeps ~14% of the photo's edge strength vs ~57% with fused poses)."
+        }
+      ]
+    },
+    "longdefect1": {
+      "label": "longdefect1 · Oct baseline (identity X)",
+      "scene_data": "scene_data.json",
+      "gt_dir": "gt_images",
+      "gt_label": "Ground Truth (RealSense D405)",
+      "time_mode": "index",
+      "frustum_size": 0.05,
+      "snap_target_dist": 0.2,
+      "overview": {
+        "position": [
+          0.6,
+          -0.6,
+          -0.8
+        ],
+        "target": [
+          0.6,
+          0.0,
+          0.2
+        ],
+        "up": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "grid": {
+        "position": [
+          0.6,
+          0.25,
+          0.1
+        ]
+      },
+      "models": [
+        {
+          "file": "sunfaded.splat",
+          "label": "SunFaded De-Lit Albedo (300k)"
+        },
+        {
+          "file": "model_tuned_mcmc.splat",
+          "label": "MCMC + Continuous App32 (185k)"
+        },
+        {
+          "id": "bilateral",
+          "file": "model.splat",
+          "label": "Illumination-Aware (212k)"
+        },
+        {
+          "id": "baseline",
+          "file": "baseline.splat",
+          "label": "Baseline 3DGS (276k)"
+        }
+      ],
+      "methods": [
+        {
+          "id": "baseline",
+          "label": "Baseline 3DGS (Static SH Washout)",
+          "render_dir": "baseline_renders",
+          "layout": "val_canvas",
+          "title": "Baseline 3DGS (Static SH)",
+          "metrics": [
+            [
+              "PSNR",
+              "22.02 dB"
+            ],
+            [
+              "SSIM",
+              "0.799"
+            ],
+            [
+              "Render Latency",
+              "2.5 ms (400 FPS)"
+            ]
+          ],
+          "insight": "<strong>Baseline 3DGS Limitation:</strong> Static spherical harmonics cannot model the headlight attached to the crawler. Specular glare is averaged into a blurry diffuse wash."
+        },
+        {
+          "id": "bilateral",
+          "label": "Illumination-Aware 3DGS (Bilateral Grid)",
+          "default": true,
+          "render_dir": "bilateral_renders",
+          "layout": "val_canvas",
+          "title": "Illumination-Aware 3DGS",
+          "metrics": [
+            [
+              "PSNR",
+              "21.02 dB"
+            ],
+            [
+              "SSIM",
+              "0.795"
+            ],
+            [
+              "Render Latency",
+              "2.5 ms (400 FPS)"
+            ]
+          ],
+          "insight": "<strong>Bilateral Grid Compensation:</strong> Per-frame 3D grid captures non-linear illumination falloff and specular highlights, keeping surface micro-texture sharp."
+        }
+      ]
+    }
+  }
+}

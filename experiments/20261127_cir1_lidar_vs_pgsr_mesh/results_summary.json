@@ -1,0 +1,51 @@
+{
+  "distance_method": "Open3D RaycastingScene exact point-to-triangle signed distance",
+  "lidar_total_points": 2656327,
+  "lidar_roi_points": 957300,
+  "lidar_seam_corridor_points": 52083,
+  "pgsr_mesh_full_vertices": 489727,
+  "pgsr_mesh_full_triangles": 959426,
+  "lidar_intrinsic_wall_sigma_mm": 2.49,
+  "lidar_intrinsic_expected_mae_mm": 1.99,
+  "raw_lidar_to_pgsr_mesh": {
+    "signed_mean_mm": 17.11,
+    "signed_median_mm": 18.93,
+    "signed_std_mm": 10.22,
+    "unsigned_mae_mm": 19.34,
+    "unsigned_median_mm": 19.31,
+    "unsigned_rmse_mm": 19.93,
+    "unsigned_p90_mm": 24.74,
+    "unsigned_p95_mm": 26.59,
+    "within_5mm_pct": 0.3,
+    "within_10mm_pct": 2.5,
+    "within_25mm_pct": 90.9
+  },
+  "bias_corrected_shape_agreement": {
+    "constant_radial_bias_mm": 18.93,
+    "shape_unsigned_median_mm": 3.11,
+    "shape_unsigned_mae_mm": 5.61,
+    "shape_within_5mm_pct": 71.0,
+    "shape_within_10mm_pct": 90.6
+  },
+  "pgsr_surface_to_denoised_lidar_centroid": {
+    "n_patches": 74157,
+    "signed_mean_mm": -13.74,
+    "signed_median_mm": -13.95,
+    "unsigned_mae_mm": 13.75,
+    "unsigned_median_mm": 13.95,
+    "unsigned_p95_mm": 17.1
+  },
+  "twodgs_mcmc_to_denoised_lidar_centroid": {
+    "n_patches": 6682,
+    "signed_mean_mm": -2.63,
+    "signed_median_mm": -2.4,
+    "unsigned_mae_mm": 4.32,
+    "unsigned_median_mm": 3.33,
+    "unsigned_p95_mm": 11.66
+  },
+  "web_lidar_points": 279985,
+  "web_pgsr_mesh_vertices": 115332,
+  "web_pgsr_mesh_triangles": 220000,
+  "web_pgsr_mesh_size_mb": 5.97,
+  "web_lidar_size_mb": 4.2
+}

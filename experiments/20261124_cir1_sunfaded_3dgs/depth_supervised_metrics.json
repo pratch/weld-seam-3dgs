@@ -1,0 +1,20 @@
+[
+  {
+    "model_name": "Depth-Supervised (lambda=20)",
+    "mean_psnr": 23.008998413085937,
+    "mean_ssim": 0.8023846054077148,
+    "mean_depth_err_mm": 1.5935854163641732,
+    "mean_grad_95": 10.526822580973269,
+    "mean_texture_std": 22.94378450154998,
+    "gs_count": 300000
+  },
+  {
+    "model_name": "Depth-Supervised (lambda=50)",
+    "mean_psnr": 22.67188168843587,
+    "mean_ssim": 0.8013178332646688,
+    "mean_depth_err_mm": 1.625815425844242,
+    "mean_grad_95": 10.424466622670492,
+    "mean_texture_std": 22.501393557486367,
+    "gs_count": 300000
+  }
+]

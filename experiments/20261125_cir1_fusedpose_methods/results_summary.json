@@ -1,0 +1,90 @@
+{
+  "3dgs": {
+    "label": "3DGS (vanilla, SH3, MCMC)",
+    "n_views": 64,
+    "psnr": 25.048990205244532,
+    "ssim": 0.8684983688741887,
+    "lpips": 0.3409497442189604,
+    "sharpness": 0.5055586326537114,
+    "texture": 0.45069061667304994,
+    "canvas_gt_alignment_check": 0.0,
+    "depth_mae_mm": 18.69400733136741
+  },
+  "2dgs_gsplat": {
+    "label": "2DGS, gsplat official (depth 2, compact 744k)",
+    "n_views": 64,
+    "psnr": 24.8755297798549,
+    "ssim": 0.8762801782539553,
+    "lpips": 0.29327971721068025,
+    "sharpness": 0.5524118183666589,
+    "texture": 0.5253128264500508,
+    "depth_mae_mm": 0.9064001252864343,
+    "num_primitives": 743767
+  },
+  "2dgs_gsplat_dense": {
+    "label": "2DGS, gsplat official (depth 2, default 4.6M)",
+    "n_views": 64,
+    "psnr": 24.71574747125267,
+    "ssim": 0.8745893350157279,
+    "lpips": 0.25808234815485775,
+    "sharpness": 0.5888306800857647,
+    "texture": 0.543430755618302,
+    "depth_mae_mm": 2.7484922356544725,
+    "num_primitives": 4627248
+  },
+  "2dgs_gsplat_rgb": {
+    "label": "2DGS, gsplat official (no depth sup., 4.4M)",
+    "n_views": 64,
+    "psnr": 23.329255137605053,
+    "ssim": 0.8405313116182141,
+    "lpips": 0.3434288369026035,
+    "sharpness": 0.42229523520969636,
+    "texture": 0.42722714595255185,
+    "depth_mae_mm": 16.60293411143112,
+    "num_primitives": 4417995
+  },
+  "pgsr": {
+    "label": "PGSR (planar, depth 20, multi-view)",
+    "n_views": 64,
+    "psnr": 21.30051914356514,
+    "ssim": 0.8031573086922975,
+    "lpips": 0.4683774164877832,
+    "sharpness": 0.4204372856767645,
+    "texture": 0.3852140008965125,
+    "depth_mae_mm": 1.4547266960144043,
+    "num_primitives": 4706882
+  },
+  "2dgs_mcmc": {
+    "label": "2DGS, legacy MCMC cap 300k (buggy 11mm init)",
+    "n_views": 64,
+    "psnr": 23.076819740034537,
+    "ssim": 0.816470865766592,
+    "lpips": 0.5231659091077745,
+    "sharpness": 0.1209692246273111,
+    "texture": 0.07010041646640902,
+    "depth_mae_mm": 0.5213474560296163,
+    "num_primitives": 300000
+  },
+  "2dgs": {
+    "label": "2DGS, legacy recipe (buggy init + unbounded)",
+    "n_views": 64,
+    "psnr": 19.766601617591718,
+    "ssim": 0.7852019807055025,
+    "lpips": 0.5286035542376339,
+    "sharpness": 0.4144774446569788,
+    "texture": 0.39091806563748543,
+    "depth_mae_mm": 8.207328341435641,
+    "num_primitives": 4709465
+  },
+  "sunfaded": {
+    "label": "SunFaded (neural active-light shading)",
+    "n_views": 64,
+    "psnr": 22.1753433056657,
+    "ssim": 0.8126938577495972,
+    "lpips": 0.5360884857363999,
+    "sharpness": 0.075931754091732,
+    "texture": 0.030867705796700895,
+    "canvas_gt_alignment_check": 0.0,
+    "depth_mae_mm": 60.25992372046552
+  }
+}

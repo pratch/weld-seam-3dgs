@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HERO 2.1 Inspection 3D Visualizer & Comparison</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=9">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,6 +30,10 @@
 
             <!-- Global Camera & Playback Bar -->
             <div class="playback-controls">
+                <div class="frame-selector-wrapper">
+                    <label for="scene-select">Scene:</label>
+                    <select id="scene-select"><option value="">Loading scenes...</option></select>
+                </div>
                 <button id="btn-prev" title="Previous Frame (Left Arrow)">◀</button>
                 <button id="btn-play" title="Play/Pause Crawl">▶ Play</button>
                 <button id="btn-next" title="Next Frame (Right Arrow)">▶</button>
@@ -50,7 +54,9 @@
             <!-- 3D Three.js Viewport (Trajectory, Camera Frustums, Plate) -->
             <section id="viewport-container">
                 <div id="threejs-canvas-wrapper"></div>
-                
+
+                <button id="btn-toggle-ui" class="viewport-toggle glassmorphism" title="Hide / show viewport panels (H)">👁 Hide UI</button>
+
                 <!-- Floating Viewport Overlay Controls -->
                 <div class="viewport-overlay">
                     <div class="overlay-card glassmorphism">
@@ -63,26 +69,57 @@
                         <div class="splat-controls-sub" id="splat-sub-controls">
                             <div class="sub-control-row">
                                 <label for="splat-model-select">Model:</label>
-                                <select id="splat-model-select">
-                                    <option value="model.splat" selected>Illumination-Aware (212k)</option>
-                                    <option value="baseline.splat">Baseline 3DGS (276k)</option>
-                                </select>
+                                <select id="splat-model-select"></select>
                             </div>
                             <div class="sub-control-row">
-                                <label for="splat-size-slider">Radius:</label>
-                                <input type="range" id="splat-size-slider" min="0.003" max="0.04" step="0.001" value="0.012">
-                                <span id="splat-size-val">0.012</span>
+                                <label for="splat-size-slider">Splat Scale:</label>
+                                <input type="range" id="splat-size-slider" min="0.2" max="3.0" step="0.1" value="1.0">
+                                <span id="splat-size-val">1.0x</span>
                             </div>
                         </div>
+                        <label class="toggle-control" id="lidar-toggle-row">
+                            <input type="checkbox" id="toggle-lidar" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label" id="lidar-label">📡 FAST-LIO2 LiDAR Cloud</span>
+                        </label>
+                        <div class="splat-controls-sub" id="lidar-sub-controls">
+                            <div class="sub-control-row">
+                                <label for="lidar-size-slider">Point Size:</label>
+                                <input type="range" id="lidar-size-slider" min="1.0" max="8.0" step="0.5" value="2.5">
+                                <span id="lidar-size-val">2.5px</span>
+                            </div>
+                            <div class="sub-control-note" id="lidar-err-note">Raw gap: +18.9 mm radial · Shape medAE: 3.1 mm</div>
+                        </div>
+                        <label class="toggle-control" id="mesh-toggle-row">
+                            <input type="checkbox" id="toggle-pgsr-mesh">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label" id="mesh-label">🧊 PGSR Surface Mesh (TSDF)</span>
+                        </label>
+                        <div class="splat-controls-sub" id="mesh-sub-controls" style="display:none;">
+                            <div class="sub-control-row">
+                                <label for="mesh-style-select">Shading:</label>
+                                <select id="mesh-style-select">
+                                    <option value="rgb">Photoreal Vertex RGB</option>
+                                    <option value="normal">Surface Normals</option>
+                                    <option value="clay">Metallic Clay (Lit)</option>
+                                    <option value="wireframe">Wireframe</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="toggle-control" id="oracle-3d-toggle-row">
+                            <input type="checkbox" id="toggle-oracle-3d" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label" id="oracle-3d-label">🎯 3D Oracle Seam Line</span>
+                        </label>
                         <label class="toggle-control">
                             <input type="checkbox" id="toggle-frustums" checked>
                             <span class="toggle-slider"></span>
-                            <span class="toggle-label">Camera Frustums (989)</span>
+                            <span class="toggle-label" id="frustums-label">Camera Frustums</span>
                         </label>
                         <label class="toggle-control">
                             <input type="checkbox" id="toggle-trajectory" checked>
                             <span class="toggle-slider"></span>
-                            <span class="toggle-label">Trajectory Path (7.68 m)</span>
+                            <span class="toggle-label" id="trajectory-label">Trajectory Path</span>
                         </label>
                         <label class="toggle-control">
                             <input type="checkbox" id="toggle-plate" checked>
@@ -90,10 +127,12 @@
                             <span class="toggle-label">Vessel Plate Guide</span>
                         </label>
                         <div class="scene-legend">
+                            <div id="oracle-legend-row"><span class="dot oracle-dot"></span> 3D Weld-Plane Oracle Seam</div>
                             <div><span class="dot val-dot"></span> Validation Cams (Held-out)</div>
                             <div><span class="dot train-dot"></span> Training Cams</div>
                             <div><span class="dot active-dot"></span> Current Robot Camera</div>
-                            <div>⌨ WASD move · Q/E down/up · Shift fast</div>
+                            <div>🖱 Drag orbit · Right-drag pan · Dbl-click frustum to snap</div>
+                            <div>⌨ WASD pan · Q/E zoom out/in · Shift fast · O oracle · H hide UI</div>
                         </div>
                     </div>
 
@@ -122,30 +161,37 @@
             <aside id="comparison-panel" class="glassmorphism">
                 <div class="panel-header">
                     <h2>Inspection & Render Comparison</h2>
-                    <div class="view-mode-tabs">
-                        <button class="tab-btn active" data-mode="split">Split Slider</button>
-                        <button class="tab-btn" data-mode="side">Side-by-Side</button>
+                    <div class="header-tab-groups">
+                        <button id="btn-seam-overlay" class="seam-toggle-btn active" title="Toggle IROS 2026 paper 1D weld seam centerline &amp; width overlay on GT &amp; Render">Seam 1D</button>
+                        <button id="btn-oracle-seam" class="seam-toggle-btn oracle-btn active" title="Toggle 3D Weld-Plane Oracle seam line (0.39 mm med accuracy) on GT &amp; Render (O)">Oracle Seam</button>
+                        <div class="view-mode-tabs" id="channel-mode-tabs" title="Switch between RGB and Metric Depth comparison">
+                            <button class="channel-btn active" data-channel="rgb">RGB</button>
+                            <button class="channel-btn" data-channel="depth">Depth</button>
+                        </div>
+                        <div class="view-mode-tabs">
+                            <button class="tab-btn" data-mode="split">Split Slider</button>
+                            <button class="tab-btn active" data-mode="side">Side-by-Side</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Comparison Method Selectors -->
                 <div class="method-toggles">
-                    <div class="method-badge gt-badge">Ground Truth RGB</div>
+                    <div class="method-badge gt-badge" id="gt-badge-label">Ground Truth RGB</div>
                     <div class="vs-text">vs</div>
-                    <select id="compare-method-select">
-                        <option value="baseline">Baseline 3DGS (Static SH Washout)</option>
-                        <option value="bilateral" selected>Illumination-Aware 3DGS (Bilateral Grid)</option>
-                    </select>
+                    <select id="compare-method-select"></select>
                 </div>
 
                 <!-- Comparison Viewer Box -->
                 <div id="image-compare-container">
                     <!-- Split Curtain View -->
-                    <div id="split-curtain-view" class="compare-view active">
+                    <div id="split-curtain-view" class="compare-view">
                         <div class="curtain-wrapper">
                             <img id="img-rendered" class="curtain-base" src="" alt="Rendered Splat">
+                            <canvas id="canvas-split-render-seam" class="seam-canvas-overlay" width="640" height="480"></canvas>
                             <div class="curtain-overlay-container" id="curtain-container">
                                 <img id="img-gt" class="curtain-overlay" src="" alt="Ground Truth">
+                                <canvas id="canvas-split-gt-seam" class="seam-canvas-overlay" width="640" height="480"></canvas>
                             </div>
                             <div class="curtain-handle" id="curtain-handle">
                                 <div class="handle-line"></div>
@@ -153,49 +199,53 @@
                             </div>
                         </div>
                         <div class="curtain-labels">
-                            <span class="label-left">◀ Ground Truth (RealSense D405)</span>
-                            <span class="label-right">3DGS Synthesized Novel View ▶</span>
+                            <span class="label-left" id="curtain-gt-label">◀ Ground Truth (RealSense D405)</span>
+                            <span class="label-right" id="curtain-render-label">3DGS Synthesized Novel View ▶</span>
                         </div>
                     </div>
 
                     <!-- Side-by-Side View -->
-                    <div id="side-by-side-view" class="compare-view">
+                    <div id="side-by-side-view" class="compare-view active">
                         <div class="side-col">
-                            <div class="col-title">Ground Truth RGB</div>
-                            <div class="img-frame"><img id="img-side-gt" src="" alt="GT"></div>
+                            <div class="col-title" id="side-gt-title">Ground Truth RGB</div>
+                            <div class="img-frame">
+                                <img id="img-side-gt" src="" alt="GT">
+                                <canvas id="canvas-side-gt-seam" class="seam-canvas-overlay" width="640" height="480"></canvas>
+                            </div>
                         </div>
                         <div class="side-col">
                             <div class="col-title" id="side-render-title">Baseline 3DGS</div>
-                            <div class="img-frame"><img id="img-side-render" src="" alt="Render"></div>
+                            <div class="img-frame">
+                                <img id="img-side-render" src="" alt="Render">
+                                <canvas id="canvas-side-render-seam" class="seam-canvas-overlay" width="640" height="480"></canvas>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Metric Depth Colorbar (visible only in Depth mode) -->
+                <div id="depth-colorbar" class="depth-colorbar hidden">
+                    <div class="view-mode-tabs depth-stat-tabs" id="depth-stat-tabs" title="Switch between alpha-blended Mean depth and Median / Ray-Plane surface depth">
+                        <button class="depth-stat-btn" data-stat="mean">Mean</button>
+                        <button class="depth-stat-btn active" data-stat="median">Median / Plane</button>
+                    </div>
+                    <span class="cb-label" id="cb-min">55 mm</span>
+                    <div class="cb-gradient"></div>
+                    <span class="cb-label" id="cb-mid">75 mm</span>
+                    <span class="cb-label" id="cb-max">95 mm</span>
+                    <span class="cb-note">Turbo · Dark = invalid</span>
                 </div>
 
                 <!-- Analysis & Metrics Breakdown -->
                 <div class="diagnostics-card">
                     <h3>Weld Defect & Surface Diagnostics</h3>
-                    <div class="metrics-row">
-                        <div class="metric-pill">
-                            <span class="mp-label">PSNR</span>
-                            <span class="mp-val" id="metric-psnr">22.02 dB</span>
-                        </div>
-                        <div class="metric-pill">
-                            <span class="mp-label">SSIM</span>
-                            <span class="mp-val" id="metric-ssim">0.799</span>
-                        </div>
-                        <div class="metric-pill">
-                            <span class="mp-label">Render Latency</span>
-                            <span class="mp-val" id="metric-fps">2.5 ms (400 FPS)</span>
-                        </div>
-                    </div>
-                    <div class="insight-box" id="insight-text">
-                        <strong>Specular Flashlight Analysis:</strong> Move the curtain slider to observe how standard 3DGS averages out moving specular reflections into a diffuse blur, while bilateral grid compensation reconstructs crisp rust textures and weld grinding marks.
-                    </div>
+                    <div class="metrics-row" id="metrics-row"></div>
+                    <div class="insight-box" id="insight-text"></div>
                 </div>
             </aside>
         </main>
     </div>
 
-    <script type="module" src="app.js?v=5"></script>
+    <script type="module" src="app.js?v=19"></script>
 </body>
 </html>

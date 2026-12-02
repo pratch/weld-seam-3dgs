@@ -38,6 +38,11 @@ echo "=========================================================="
 RECORD_BAG_DIR="${OUTPUT_ODOM_DIR}/recorded_bag"
 rm -rf "$RECORD_BAG_DIR"
 
+# Generate run-specific FAST-LIO config with correct output PCD path
+RUN_CONFIG="${OUTPUT_ODOM_DIR}/fast_lio_config.yaml"
+sed "s|preprocess/output/cloud_registered/longdefect1/scans.pcd|${OUTPUT_CLOUD_DIR}/scans.pcd|g" \
+    "${PROJECT_DIR}/preprocess/config/mid360_hero.yaml" > "$RUN_CONFIG"
+
 # Launch FAST-LIO node inside container
 echo "[1/4] Launching FAST-LIO2 mapping node..."
 apptainer exec --bind "$PROJECT_DIR":"$PROJECT_DIR" "$SIF_IMAGE" bash -c "
@@ -46,8 +51,8 @@ apptainer exec --bind "$PROJECT_DIR":"$PROJECT_DIR" "$SIF_IMAGE" bash -c "
     ros2 launch fast_lio mapping.launch.py \
         rviz:=false \
         use_sim_time:=true \
-        config_path:=${PROJECT_DIR}/preprocess/config \
-        config_file:=mid360_hero.yaml
+        config_path:=${PROJECT_DIR}/${OUTPUT_ODOM_DIR} \
+        config_file:=fast_lio_config.yaml
 " > "${OUTPUT_ODOM_DIR}/fast_lio.log" 2>&1 &
 FAST_LIO_PID=$!
 sleep 4

@@ -1,0 +1,209 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{Picture/diagram.pdf}
+    \caption{\textbf{Data flow diagram of the proposed software system for automated weld seam detection and 3D map integration for pressure vessel inspection.} RGB-D depth data is processed for weld seam detection, while LiDAR–IMU odometry provides global pose estimation. Detected seam offsets are fused with robot poses to reconstruct a globally referenced seam trajectory.}
+    \label{fig:flow_diagram}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{3D Reconstruction of the Pressure Vessel and Automated Weld Seam Detection} \label{sec:method}
+The proposed system architecture detects weld seams and target points, annotating them directly onto a global 3D map built by FAST-LIO2~\cite{fastlio2}; its tightly coupled LiDAR-inertial odometry is hereafter referred to as robot odometry. As shown in Fig.~\ref{fig:flow_diagram}, the system comprises four sequential modules:
+\begin{enumerate}
+    \item \textbf{Depth-based weld seam detection}: A depth profile from each RGB-D frame yields the lateral displacement of the seam center relative to the camera's optical axis and an approximate seam width.
+    \item \textbf{Coordinate fusion and seam path reconstruction}: Per-frame lateral seam center offsets are fused with robot odometry to transform local detections into a consistent seam path in the global map frame.
+    \item \textbf{Seam-consistent point cloud generation}: The reconstructed seam path produces a 3D seam representation overlaid onto the global map for visualization and downstream analysis.
+    \item \textbf{Target-point detection and localization}: Candidate target points along the reconstructed seam path are identified and projected onto the global map for inspection support.
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t]
+\centering
+\includegraphics[width=1\linewidth]{Picture/module_1.pdf}
+\caption{\textbf{Depth-based weld seam detection.} (\textbf{A})~Raw depth image from the RGB-D camera, showing the weld seam as a surface depression across a curved vessel wall. (\textbf{B})~Aligned depth map after RANSAC plane fitting and Rodrigues' rotation, isolating the seam profile from the surface curvature, represented in the red region. (\textbf{C})~Row-wise cross-sectional depth profile showing the raw depth profile (gray) with a polynomial trend (orange). (\textbf{D})~Detrended profile showing the detrended response, where the seam appears as a distinct peak. (\textbf{E})~Gaussian matched- filter correlation showing the matched-filter response (green) and the detected weld-seam center index, $w_{\mathrm{seam}}^*$ (blue). (\textbf{F})~Line-fitting result overlaid on the aligned depth map, showing the detected seam centerline (blue).}
+\label{fig:module_1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Module 1: Depth-Based Weld Seam Detection} \label{subsec:module_1}
+The first module extracts the weld seam centerline from each RGB-D frame via geometric alignment, row-wise signal filtering, and line fitting (Fig.~\ref{fig:module_1}). Industrial vessel surfaces are generally curved and arbitrarily tilted relative to the camera, so directly thresholding the raw depth is insufficient: the highest region often corresponds to the elevated portion of the curved surface rather than the seam (Fig.~\ref{fig:module_1}-A). A two-step geometric alignment therefore first estimates the dominant surface plane, then rotates the point cloud to align with it.
+
+\textbf{Plane Estimation.} The pressure vessel surface is estimated as the dominant surface plane using RANSAC~\cite{fischler1981random}, maximizing the inlier count within a 0.01\,m distance threshold over 200 iterations. The resulting plane $ax+by+cz+d=0$ yields the surface normal $\vec{\mathbf{n}}=[a,b,c]^T$.
+
+\textbf{Tilt Compensation.} The point cloud is rotated via Rodrigues' formula~\cite{rodrigues1840} so that the plane normal $\hat{\mathbf{n}}$ aligns with the camera $z$-axis $\vec{\mathbf{k}}=[0,0,1]^{T}$, with rotation axis $\mathbf{u}=(\hat{\mathbf{n}}\times\vec{\mathbf{k}})/\lVert\hat{\mathbf{n}}\times\vec{\mathbf{k}}\rVert$ and angle $\theta$ given by $\sin\theta=\lVert\hat{\mathbf{n}}\times\vec{\mathbf{k}}\rVert$, $\cos\theta=\hat{\mathbf{n}}^{T}\vec{\mathbf{k}}$. The rotation matrix is:
+\begin{equation} \label{eq:rodrigues}
+  \mathbf{R}_{\text{align}} = \mathbf{I}
+    + \sin\theta\;[\mathbf{u}]_\times
+    + (1 - \cos\theta)\;[\mathbf{u}]_\times^{2},
+\end{equation}
+Each point $\mathbf{p}=[x,y,z]^T$ in the original point cloud is then transformed as $\mathbf{p}'=\mathbf{R}_{\text{align}}\,\mathbf{p}$. Since surface orientation varies gradually, the rotation is cached and updated every five frames.
+
+This alignment enables height measurement relative to the vessel surface (Fig.~\ref{fig:module_1}-B), so that the most prominent elevated region corresponds to the weld seam. Two challenges remain: the seam may appear at an arbitrary orientation in the aligned depth map, and residual lateral (row-wise) curvature may cause simple thresholding to select the higher side of the surface. A three-stage signal-processing pipeline addresses both.
+
+\textbf{Row-wise Profile Extraction.} The aligned depth map $Z_{\mathrm{map}}(h_i,w)$ is constructed by projecting the rotated 3-D point cloud onto the image plane and aggregating multiple projected points per pixel via depth averaging. For each selected image row $h_i$, a one-dimensional cross-sectional profile is defined as:
+\begin{equation}
+Z_{h_i}(w) = Z_{\mathrm{map}}(h_i, w),
+\end{equation}
+where $w$ denotes the horizontal pixel coordinate. Profiles are extracted with a vertical stride of two rows ($\approx$ 240 cross-sections for a 480-row image); missing depth values are filled by linear interpolation along $w$, and each cross-section is processed independently.
+
+
+\textbf{Polynomial Detrending.} A second-order polynomial trend $\hat{Z}_{\mathrm{poly}}(w)=\hat{a}_2 w^2+\hat{a}_1 w+\hat{a}_0$ is fitted via ordinary least squares and subtracted:
+\begin{equation}\label{eq:detrend}
+Z_{\mathrm{detrend}}(w) = Z_{h_i}(w) - \hat{Z}_{\mathrm{poly}}(w).
+\end{equation}
+After plane alignment and detrending, the weld seam appears as a distinct positive peak in $Z_{\mathrm{detrend}}(w)$ (Fig.~\ref{fig:module_1}-C,D).
+
+% \begin{table}[t]
+% \centering
+% \caption{\textbf{Per-frame localization by seam geometry}}
+% \label{tab:geometry}
+% \begin{tabular}{lccccc}
+% \toprule
+% Geometry & MAE & P95 & Angular Error & F1 & Cov. \\
+%          & (mm) & (mm) & ($^\circ$) &    & (\%) \\
+% \midrule
+% Longitudinal    & \textbf{0.76} & \textbf{1.66} & 1.61 & \textbf{0.676} & 83.5 \\
+% Circumferential & 1.10        & 2.06           & \textbf{0.90} & 0.650 & \textbf{87.8} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+The RANSAC plane serves as a first-order normalization, not a planar surface assumption. At the short working distance ($\approx$ 0.08–0.10 m), the sagitta of the curved surface relative to its best-fit plane is on millimeter-scale, and this residual curvature is subsequently removed by the detrending in Eq.~(\ref{eq:detrend}), yielding a local quadratic surface approximation. 
+
+% Consistent with this, the circumferential MAE (1.10~mm, Table~\ref{tab:geometry}) remains close to that of the longitudinal case.
+
+
+\textbf{Gaussian Matched Filtering.} To suppress residual low-frequency noise, the detrended profile is convolved with a unit-peak zero-mean Gaussian kernel~\cite{steger1998unbiased}:
+\begin{equation}\label{eq:matched}
+\begin{gathered}
+Z_{\mathrm{corr}}(w) = Z_{\mathrm{detrend}}(w) * G(\xi), \\
+G(\xi) = e^{-\frac{\xi^2}{2\sigma^2}}, \quad \xi \in [-3\sigma, 3\sigma],
+\end{gathered}
+\end{equation}
+where $\sigma$ modulates the kernel width and $*$ denotes convolution. The seam center is $w_{\mathrm{seam}}^* = \arg\max_w Z_{\mathrm{corr}}(w)$. Sub-pixel refinement fits a quadratic $z(w) = \alpha_p w^2 + \beta_p w + \gamma_p$ to the three samples surrounding the discrete maximum, giving the refined peak location
+\begin{equation}
+    w_{\mathrm{seam}} = -\frac{\beta_p}{2\alpha_p},
+    \label{eq:subpixel}
+\end{equation}
+accepted when $\alpha_p<0$ (concave peak) and the shift from the discrete maximum is strictly below $1.0$\,pixel (Fig.~\ref{fig:module_1}-E). The physical seam width $\Delta w_{\mathrm{seam}}$ is estimated from the full width at half maximum (FWHM) of $Z_{\mathrm{detrend}}(w)$. 
+
+\textbf{Adaptive Kernel Update.} Rather than using a fixed $\sigma$, the filter parameter is updated online via temporal feedback: the average FWHM across all detected profiles in the $k$-th frame, $\overline{\mathrm{FWHM}}_{k}$, updates the kernel width for the subsequent frame by first-order exponential smoothing:
+\begin{equation} \label{eq:adaptive_sigma}
+\sigma_{k} = (1-\alpha)\,\sigma_{k-1} + \alpha\;\frac{\overline{\mathrm{FWHM}}_{k}}{2\sqrt{2\ln 2}},
+\end{equation}
+where $\alpha = 0.1$ (effective window $\approx$ 10 frames) and $2\sqrt{2\ln 2}$ is the FWHM-to-$\sigma$ relation of a Gaussian, matching the kernel to the observed profile shape~\cite{steger1998unbiased}. This causal update allows the seam width estimate in frame $k$ to influence filtering in frame $k{+}1$.
+
+Since weld seam geometry is manufactured within standardized tolerances, the seam width remains approximately consistent across spatial locations and frames. The exponential smoothing stabilizes $\sigma$ against transient noise while adapting to gradual variations, and $\sigma$ is clamped to $[3,20]$\,pixels for robustness.
+
+The 1-D peak model targets centerline localization rather than full bead characterization. First-order width variation is captured via the adaptive kernel in Eq.~(\ref{eq:adaptive_sigma}), while richer profile models can also be applied in future work.
+
+\textbf{2-D Line Fitting.} Applying the row-wise pipeline to the entire aligned depth map yields candidate seam center pixels $\mathbf{p}_{\mathrm{seam}} = (w_{\mathrm{seam}},\,h)$, one per processed row. Since individual rows may produce spurious detections due to surface irregularities or depth dropouts, the candidates are refined in two stages: RANSAC estimates a dominant 2-D line and rejects outliers, and the surviving inliers are refined via Total Least Squares (TLS), where the first right singular vector of the zero-mean inlier coordinates, computed by singular value decomposition (SVD), defines the fitted line direction (Fig.~\ref{fig:module_1}-F).
+
+\textbf{Back-Projection to 3-D.} Each 2-D inlier is lifted into three-dimensional space using the corresponding aligned depth value and the camera intrinsic parameters:
+\begin{equation}\label{eq:backproject}
+  \mathbf{p}_{\mathrm{seam}}^{\,c}
+  = Z_{\mathrm{map}}(w,h)
+  \begin{bmatrix}
+    (w - c_x)/f_x \\[2pt]
+    (h - c_y)/f_y \\[2pt]
+    1
+  \end{bmatrix},
+\end{equation}
+where $\mathbf{p}_{\mathrm{seam}}^{\,c}\!\in\!\mathbb{R}^{3}$ is the seam center point in the camera frame~$\{c\}$, $f_x,f_y$ are the focal lengths, and $c_x,c_y$ are the principal point coordinates.
+
+\textbf{3-D Line Refinement.}
+To enforce structural consistency and suppress residual per-frame noise, an SVD-based TLS line is fitted to the back-projected points, imposing a straight-line prior consistent with longitudinal weld seams and improving geometric stability before coordinate fusion. The geometric centroid of the 3-D inlier set, denoted $\bar{\mathbf{p}}^{\,c}_{\mathrm{seam}}$, is taken as the single representative per-frame seam center transmitted to Module~2  (described below). The fitted seam direction vector is retained as an auxiliary output for downstream robotic welding applications, whereas the coordinate fusion in Module~2 operates on $\bar{\mathbf{p}}^{\,c}_{\mathrm{seam}}$ alone.
+
+
+\subsection{Module 2: Coordinate Fusion and 3D Seam Path Reconstruction} \label{subsec:module2}
+This module transforms the per-frame seam center $\bar{\mathbf{p}}^{\,c}_{\mathrm{seam}}$ from the camera frame $\{c\}$ into the global frame $\{W\}$ provided by FAST-LIO2 via two chained rigid-body transformations. The camera-to-body transform $(\mathbf{R}_{c}^{b}, \mathbf{t}_{c}^{b})$ is determined from rigid mechanical mounting geometry; due to the fixed bracket and co-aligned optical axis, $\mathbf{R}_{c}^{b}$ is close to the identity matrix, with residual rotational misalignment bounded by manufacturing tolerances (estimated $<2^\circ$). The body-to-world transform $(\mathbf{R}_{b}^{W}, \mathbf{t}_{b}^{W})$ is estimated online using FAST-LIO2. The globally referenced seam point is computed as:
+\begin{equation}
+\mathbf{p}_{\mathrm{seam}}^{W}
+=
+\mathbf{R}_{b}^{W}\!\left(
+\mathbf{R}_{c}^{b}\,\bar{\mathbf{p}}^{\,c}_{\mathrm{seam}}
++ \mathbf{t}_{c}^{b}\right)
++ \mathbf{t}_{b}^{W}.
+\end{equation}
+Since the inspection distance is short ($\approx 0.08$--$0.10$~m), a worst-case $2^\circ$ rotational misalignment induces a lateral projection error below 3.5~mm—smaller than the observed seam width and comparable to per-frame detection uncertainty—so the rigid mounting assumption does not dominate the global reconstruction error.
+
+This transformation is applied incrementally to accumulate a globally referenced seam trajectory, governed by three distance thresholds: (i) pose updates are accepted only for displacements exceeding 0.05~m; (ii) seam samples are recorded every $d_{\mathrm{sample}}=0.05$~m for uniform spatial density; and (iii) displacements exceeding $d_{\mathrm{gap}}=0.2$~m initialize a new segment to prevent erroneous continuity. The final output is a globally aligned 3D seam curve of discrete, motion-segmented samples; no global structural optimization is applied at this stage.
+
+
+
+\subsection{Module 3: Seam-Consistent Synthetic Point Cloud Generation} \label{subsec:module3}
+The globally referenced seam points from Module~2 accumulate incrementally and may lack spatial monotonicity due to motion segmentation; moreover, forward and return passes over the same seam produce two spatially proximate but distinct trajectories that are not automatically merged. Module~3 recovers the geometrically consistent ordering of the seam points---a prerequisite for the sequential marker annotation in Module~4---and generates a synthetic point cloud for operator visualization. The current pipeline does not fuse multi-pass trajectories. Forward and return paths remain separate traces, so the synthetic output reflects single-pass accuracy. Future work will extend the pipeline with multi-pass fusion.
+
+\textbf{Geometric Ordering.} 
+PCA is applied to the accumulated seam centroids $\mathbf{P} \in \mathbb{R}^{N \times 3}$ to extract the dominant eigenvector $\mathbf{v}_1$ of $\mathrm{Cov}(\mathbf{P})$, while points are sorted by projection $\tau_i = (\mathbf{p}_i - \bar{\mathbf{p}})^\top \mathbf{v}_1$ to obtain a monotonic sequence along the seam direction.
+
+\textbf{Trajectory Smoothing.}
+A Savitzky--Golay filter~\cite{savitzky1964} ($L{=}11$, order $p{=}3$) is applied per axis to suppress per-frame noise while preserving global curve geometry.
+
+\textbf{Synthetic Cloud Generation.}
+The smoothed trajectory is resampled at arc-length intervals of $\Delta d = 2$~mm, and dense points are generated as:
+\begin{equation}\label{eq:synthetic_cloud}
+\begin{gathered}
+\mathbf{p}_{\mathrm{dense}} =
+\mathbf{p}_{\mathrm{int}} + \boldsymbol{\epsilon},\\
+\boldsymbol{\epsilon} \sim
+\mathcal{U}\!\left(
+-\tfrac{\Delta w_{\mathrm{seam}}}{2},\,
+\tfrac{\Delta w_{\mathrm{seam}}}{2}
+\right)^{3},
+\end{gathered}
+\end{equation}
+where $\Delta w_{\mathrm{seam}}$ denotes the estimated seam width from Module~1. The resulting representation serves as a visual annotation layer over the global map---a synthetic geometric overlay parameterized by the estimated seam width, not a direct surface reconstruction.
+
+
+
+
+\subsection{Module 4: Target-Point Detection and Localization}
+\label{subsec:module4}
+The final module detects and localizes target points along the reconstructed seam path by combining learning-based visual detection with post-processing-based adaptive clustering and seam-constrained geometric localization. Potential target points are detected from the RGB stream using a YOLO segmentation model \cite{yolov26} fine-tuned on images. For each detection with confidence exceeding a threshold $\tau_{\text{conf}} = 0.60$, the bounding box center $(u_c, v_c)$ is extracted and converted to a metric offset relative to the image center:
+\begin{equation}
+    \Delta x = (u_c - c_x)\rho, \quad \Delta y = (v_c - c_y)\rho,
+    \label{eq:pixel_offset}
+\end{equation}
+where $\rho$ denotes the metric resolution in meters per pixel, computed from the horizontal field of view $\theta_{\text{fov}}$ and the working distance $d_w$ as:
+\begin{equation}
+    \rho = \frac{2\, d_w \tan(\theta_{\text{fov}}/2)}{W},
+    \label{eq:meters_per_pixel}
+\end{equation}
+where $W$ is the image width in pixels. The resulting body-frame offset 
+$\mathbf{o}_{\text{target}} = [0,\; -\Delta x,\; -\Delta y]^\top$ is then 
+transformed into the global frame using the robot pose, 
+following the coordinate fusion principle of Module~2:
+\begin{equation}
+    \mathbf{p}_{\text{target}}^{W}
+    =
+    \mathbf{p}_{\text{robot}}^{W}
+    +
+    \mathbf{R}_{b}^{W}\,
+    \mathbf{o}_{\text{target}},
+    \label{eq:target_transform}
+\end{equation}
+where $\mathbf{R}_{b}^{W}$ is derived from the robot orientation quaternion $\mathbf{q}$. Each detection is projected onto the reconstructed seam path via a KD-tree \cite{kd-tree} nearest-neighbor query, yielding an arc-length coordinate $s$ along the seam; detections whose projection distance exceeds a threshold $d_{\text{snap}}$ are rejected as off-seam false positives.
+
+Rather than performing online frame-to-frame tracking, all valid detections are stored as raw observations containing 3D position, confidence, timestamp, and robot velocity. These observations are then processed jointly after the run, reducing sensitivity to fixed tracking thresholds and enabling global optimization over the complete observation set.
+
+After collection, the raw detections are consolidated into unique target-point annotations via adaptive clustering on the arc-length domain: detections are sorted by arc-length $s$, and a sliding-window scan groups consecutive detections into clusters using the adaptive merge threshold
+\begin{equation}
+    d_{\mathrm{merge}} = \min \left( d_{\mathrm{base}} + \lambda \bar{v}, \, d_{\max} \right),
+    \label{eq:adaptive_threshold}
+\end{equation}
+where $\bar{v} = (v_i + v_{i+1})/2$ is the average robot velocity between adjacent detections, $\lambda$ is a velocity scaling factor, and $d_{\max}$ is the upper bound on the merge threshold. The parameters are set as $d_{\mathrm{base}} = 0.10$\,m, $\lambda = 0.5$\,s, $d_{\max} = 0.30$\,m, and $n_{\min} = 3$ detections. A new cluster is initiated whenever the arc-length gap exceeds $d_{\text{merge}}$: faster motion produces spatially broader detection distributions for the same physical target point (camera motion blur, reduced temporal overlap), so the threshold widens, while at lower speeds it tightens to prevent merging distinct nearby target points.
+
+After clustering, each group $\mathcal{C}_k = \{(\mathbf{p}_j, s_j, c_j)\}_{j=1}^{N_k}$ is merged into a single target-point annotation using confidence-weighted averaging:
+\begin{equation}
+    \hat{s}_k = \sum_{j=1}^{N_k} w_j \, s_j, \qquad
+    \hat{\mathbf{p}}_k = \sum_{j=1}^{N_k} w_j \, \mathbf{p}_j,
+    \label{eq:weighted_merge}
+\end{equation}
+where $w_j = c_j / \sum_{l} c_l$ are the normalized confidence weights. Clusters with fewer than $n_{\min}$ detections are discarded to suppress isolated false positives, and the merged position $\hat{\mathbf{p}}_k$ is snapped to the nearest point on the seam path for geometric consistency with the weld trajectory.
+
+The final output is a set of globally localized target-point annotations (Fig.~\ref{fig:flow_diagram}), each defined by its 3D position on the weld seam and arc-length coordinate, published as RViz markers for real-time visualization. Decoupling visual detection from geometric localization allows the detection model to be replaced or extended to new target categories (e.g., cracks) without modifying the clustering or localization pipeline, while velocity-adaptive clustering eliminates manual threshold tuning across inspection speeds.
+
+

@@ -1,0 +1,263 @@
+% \section{Experimental Results}
+
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\linewidth]{Picture/experimental_setup.pdf}
+%     \caption{\textbf{Experimental setup and results.} (\textbf{A})~Experimental setup inside the pressure vessel showing the two weld seam types: longitudinal and circumferential, indicated by red dashed arrows.
+%     (\textbf{B})~Target-point markers were placed at 30 cm intervals along the weld seams to simulate defect locations.
+%     (\textbf{C})~System output during inspection: RGB and depth views from the onboard camera, and the reconstructed 3D global map showing the FAST-LIO2 point cloud with the seam-consistent synthetic point cloud $\mathbf{p}_{\mathrm{dense}}$ (pink colored path) and detected defect markers (yellow sphere) $\hat{\mathbf{p}}_k$ annotated on the weld seam. This result can be seen at \href{https://youtu.be/vpQ86zmROuk}{\url{https://youtu.be/vpQ86zmROuk}}. (\textbf{D})~Industrial pressure vessel utilized for experimental validation.}
+% \label{fig:exp_setup}
+% \end{figure}
+% % (\textbf{D})~Composite view of the robot traversing along the circumferential weld seam inside the pressure vessel.
+
+
+% Experiments were conducted on a real industrial pressure vessel with both longitudinal and circumferential weld seams under representative industrial operating conditions, as shown
+% in Fig.~\ref{fig:exp_setup}. A mobile inspection robot was manually teleoperated along the seam; all perception and mapping modules ran fully autonomously onboard. Two seam geometries—longitudinal and circumferential (see Fig.~\ref{fig:exp_setup}-A)—were evaluated with five runs each, yielding a total of ten sequences. The evaluation was conducted at two levels: (i)~per-frame seam localization accuracy (Modules~1--2), and (ii)~global along-seam consistency and target-point localization (Modules~3--4). In all experiments below, our system pipeline ran at 4.6–4.8 Hz (210–218 ms per frame).
+% % ============================================================
+% \subsection{Per-Frame Localization Accuracy Evaluation}
+% % ============================================================
+
+% \subsubsection{Ground-Truth Annotation}
+% \label{eq:repeatability}
+% All ground-truth frames were manually annotated by a trained operator to ensure annotation consistency and reliability. A randomly selected subset of 100 RGB--depth frame pairs (50 per seam geometry) was annotated for quantitative evaluation. 
+
+% To quantify intra-operator consistency, the same subset was re-annotated after a two-day interval, with the following resulting repeatability.
+% A repeatability $0.422 \pm 0.278~\text{mm}$ serves as an empirical lower bound on achievable per-frame accuracy.
+
+
+% \subsubsection{Evaluation Metrics}
+% Geometric fidelity was quantified by centerline MAE, 95th percentile error (P95), and angular error. F1-score, and frame-level coverage ratio (Cov.) were used to report detection reliability. Centerline MAE was the primary metric used throughout the evaluation.
+
+% \subsubsection{Baseline Comparison}
+% A separate held-out set of 300 annotated frames (150 per geometry) was reserved for baseline evaluation; all parameters were fixed prior to testing.
+
+% Table~\ref{tab:baseline} compares the proposed depth-based method against conventional approaches: minimum-depth (Min-Z) selection and gradient-based edge detectors on both depth (Canny-depth) and RGB images (Canny-RGB)~\cite{Canny}, representing canonical depth-extrema and photometric strategies for curvilinear structure extraction. 
+
+% \rd{Learning-based baselines were omitted: published trackers~\cite{Wang2023WeldSeamTracking,inproceedings,s24144690,article,zhang2022mobile,chen2023}  lack metric depth-based centerline output, and no public in-vessel weld dataset exists for unbiased retraining; Min-Z and Canny represent their underlying depth-extrema and gradient primitives.} The proposed method achieved lower geometric error and substantially higher success rates. Gradient-based approaches exhibited unstable extraction on curved metallic surfaces, yielding low valid-detection rates; their favorable angular errors were computed over a small surviving subset and did not reflect overall robustness.
+
+% \begin{table}[t]
+% \centering
+% \caption{\textbf{Baseline comparison on 300 held-out annotated frames}}
+% \label{tab:baseline}
+% \begin{tabular}{lccc}
+% \toprule
+% Method        & MAE (mm)$\downarrow$ & Angular Error ($^\circ$)$\downarrow$ & Success (\%)$\uparrow$ \\
+% \midrule
+% Min-Z         & 1.13         & 1.60 & 55.7 \\
+% Canny-depth & 0.83          & 26.9 & 7.0  \\
+% Canny-RGB   & 1.03          & 2.5 & 7.5  \\
+% \textbf{Ours} & \textbf{0.87} & \textbf{1.4} & \textbf{74.6} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \subsubsection{Per-Geometry Breakdown}
+% Table~\ref{tab:geometry} reports per-frame results by seam geometry, averaged over five runs each. \rd{Longitudinal seams yielded approximately 30\% lower MAE than circumferential ones (0.76 vs.\ 1.10 mm), consistent with simpler planar geometry}. Conversely, the angular error was lower on 
+% circumferential seams (0.90$^\circ$ vs.\ 1.61$^\circ$), indicating 
+% that lateral localization error and direction-estimation error are not 
+% directly coupled across seam geometries. Detection reliability (F1 and Cov.) remained comparable across geometries, indicating generalization without geometry-specific tuning.
+
+% % (3.39 vs.\ 7.69\,mm)
+% % (3.33$^\circ$ vs.\ 1.51$^\circ$)
+
+% \begin{table}[t]
+% \centering
+% \caption{\textbf{Per-frame localization by seam geometry}}
+% \label{tab:geometry}
+% \begin{tabular}{lccccc}
+% \toprule
+% Geometry & MAE & P95 & Angular Error & F1 & Cov. \\
+%          & (mm) & (mm) & ($^\circ$) &    & (\%) \\
+% \midrule
+% Longitudinal    & \textbf{0.76} & \textbf{1.66} & 1.61 & \textbf{0.676} & 83.5 \\
+% Circumferential & 1.10        & 2.06           & \textbf{0.90} & 0.650 & \textbf{87.8} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \subsubsection{Ablation Study}
+% Table~\ref{tab:ablation} presents the impact of removing individual 
+% components of the pipeline\textcolor{red}{, evaluated on the same 
+% 300-frame held-out set as Table~\ref{tab:baseline},} reported 
+% separately for circumferential (C) and longitudinal (L) seams. Among all mechanisms in Module 1, \textbf{Plane alignment} was the most critical: without it, the circumferential MAE increased from 0.87 mm to 1.64 mm, and the F1-score dropped below 0.15, indicating that raw depth profiles required proper surface normalization. Removing \textbf{RANSAC line fitting} mainly increased large-error outliers, with P95 increased by 0.4–0.6 mm, while its effect on MAE was comparatively smaller. \textbf{Matched filtering} provided a modest but consistent improvement across all metrics. In contrast, \textbf{Sub-pixel refinement} yielded only marginal gains, suggesting that near-pixel localization accuracy was largely achieved by the preceding stages.
+
+% % Table~\ref{tab:ablation} summarizes the effect of removing individual pipeline components, reported separately for circumferential (C) and longitudinal (L). The \textbf{Plane alignment} is the most critical component: removal nearly doubles circumferential MAE (0.87$\to$1.64\,mm) and collapses F1 below 0.15, confirming that raw depth profiles require surface normalization. \textbf{RANSAC line fitting} primarily suppresses tail errors (P95 increases 4--6\,mm) with less effect on MAE. \textbf{Matched filtering} provides a modest but consistent gain across all metrics. \textbf{Sub-pixel refinement} yields marginal improvements, suggesting preceding stages already achieve near-pixel accuracy.
+
+% \begin{table}[t]
+% \centering
+% \caption{\textbf{Ablation study}}
+% \label{tab:ablation}
+% \setlength{\tabcolsep}{3.5pt}
+% \begin{tabular}{lcccccc}
+% \toprule
+%  & \multicolumn{2}{c}{MAE (mm)$\downarrow$}
+%  & \multicolumn{2}{c}{P95 (mm)$\downarrow$}
+%  & \multicolumn{2}{c}{F1$\uparrow$} \\
+% \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+% Configuration & C & L & C & L & C & L \\
+% \midrule
+% Full pipeline          & 0.87 & \textbf{0.76} & 1.29   & \textbf{1.16} & \textbf{0.650} & \textbf{0.676} \\
+% $-$ Plane alignment    & 1.64& 1.31 & 1.82 & 1.50 & 0.057 & 0.149 \\
+% $-$ RANSAC line fit    & 1.13 & 0.90  & 1.74 & 1.82 & 0.574 & 0.500 \\
+% $-$ Matched filtering     & 0.88  & 0.84  & 1.23 & 1.26 & 0.599 & 0.475 \\
+% $-$ Sub-pixel refinement   & \textbf{0.83}  & 0.97  & \textbf{1.10} & 1.41 & 0.634 & 0.466 \\
+% % $-$ Detrending         & 1.98  & 1.02  & 3.71  & 2.04  & 0.132 & 0.037 \\
+% \bottomrule
+% \end{tabular}
+
+% \vspace{4pt}
+% \begin{minipage}{8.5cm}
+% C: circumferential, L: longitudinal. $-$: removes one component from the full pipeline. 
+% \end{minipage}
+% \end{table}
+
+% % ==================================================
+% \subsection{Global Seam Trajectory and Target-Point Localization}
+
+% The seam-constrained reconstruction (Modules 1–2) achieved a global map-level deviation of 13.59 mm MAE (P95 = 28.87 mm) and a Frechet distance of 43.31 mm~\cite{frechet1906}, computed against a reference polyline along the physical seam centerline, measured using a flexible measuring tape. This metric reflected accumulated odometry drift and global alignment consistency, rather than per-frame lateral extraction accuracy.
+
+% With Module~3, the mean deviation decreased from 13.59 to 13.37\,mm and the tail error from P95~28.87 to 26.06\,mm, indicating improved geometric consistency at the global map scale. A visual comparison between the reconstructed seam trajectory and the actual pressure vessel geometry is shown in Fig.~\ref{fig:module_2}, demonstrating the reduction in weld seam trajectory error.
+
+% For target-point localization, visual markers placed at 30\,cm intervals along the seam were measured via flexible tape aligned with the weld centerline. Each detected marker was projected onto the reconstructed 3D seam curve, and arc-length deviation computed as $e_i = |\hat{s}_i - s_i^{\mathrm{gt}}|$.
+
+
+% \rd{Across all runs, the marker localization MAE was (2.60~\text{cm}), with (96.7\%) ordering consistency. This error corresponds to approximately (8.7\%) of the (30~\text{cm}) marker spacing and is sufficient to re-identify reference points at this interval and support defect re-localization across inspection visits. Validation against task-specific repair tolerances is left for future work.
+% }
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{Picture/module_2.pdf}
+%     \caption{
+%     \textbf{MAE comparison of global seam reconstruction.} (\textbf{A}) Raw FAST-LIO2 trajectory (blue) compared with the compensated seam path (orange) of the vessel (see Fig. \ref{fig:exp_setup}), obtained by fusing lateral seam offsets with robot poses and applying ordering and Savitzky–Golay smoothing (Modules 1–3). The resulting trajectory forms a single geometrically consistent seam curve, improving visual coherence and interpretability. (\textbf{B}) The progressive reduction in MAE indicates that incorporating seam-based geometric constraints enhances global consistency while improving trajectory continuity and clarity.
+%     }
+% \label{fig:module_2}
+% \end{figure}
+
+
+
+
+
+\section{Experimental Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Picture/experimental_setup.pdf}
+    \caption{\textbf{Experimental setup and results.} (\textbf{A})~Experimental setup inside the pressure vessel showing the two weld seam types: longitudinal and circumferential, indicated by red dashed arrows.
+    (\textbf{B})~Target-point markers were placed at 30 cm intervals along the weld seams to simulate defect locations.
+    (\textbf{C})~System output during inspection: RGB and depth views from the onboard camera, and the reconstructed 3D global map showing the FAST-LIO2 point cloud with the seam-consistent synthetic point cloud $\mathbf{p}_{\mathrm{dense}}$ (pink colored path) and detected defect markers (yellow sphere) $\hat{\mathbf{p}}_k$ annotated on the weld seam. This result can be seen at \href{https://youtu.be/vpQ86zmROuk}{\url{https://youtu.be/vpQ86zmROuk}}. (\textbf{D})~Industrial pressure vessel utilized for experimental validation.}
+\label{fig:exp_setup}
+\end{figure}
+% (\textbf{D})~Composite view of the robot traversing along the circumferential weld seam inside the pressure vessel.
+
+
+Experiments were conducted on a real industrial pressure vessel with both longitudinal and circumferential weld seams under representative industrial operating conditions (Fig.~\ref{fig:exp_setup}). The robot was manually teleoperated along the seam; all perception and mapping modules ran fully autonomously onboard. Each seam geometry (Fig.~\ref{fig:exp_setup}-A) was evaluated with five runs, yielding ten sequences. The evaluation was conducted at two levels: (i)~per-frame seam localization accuracy (Modules~1--2), and (ii)~global along-seam consistency and target-point localization (Modules~3--4). In all experiments, the pipeline ran at 4.6–4.8 Hz (210–218 ms per frame).
+% ============================================================
+\subsection{Per-Frame Localization Accuracy Evaluation}
+% ============================================================
+
+\subsubsection{Ground-Truth Annotation}
+\label{eq:repeatability}
+A randomly selected subset of 100 RGB--depth frame pairs (50 per seam geometry) was manually annotated by a trained operator for quantitative evaluation. To quantify intra-operator consistency, the same subset was re-annotated after a two-day interval; the resulting repeatability of $0.422 \pm 0.278~\text{mm}$ serves as an empirical lower bound on achievable per-frame accuracy.
+
+
+\subsubsection{Evaluation Metrics}
+Geometric fidelity was quantified by centerline MAE (the primary metric throughout the evaluation), 95th percentile error (P95), and angular error; F1-score and frame-level coverage ratio (Cov.) report detection reliability.
+
+\subsubsection{Baseline Comparison}
+A separate held-out set of 300 annotated frames (150 per geometry) was reserved for baseline evaluation, with all parameters fixed prior to testing. Table~\ref{tab:baseline} compares the proposed depth-based method against minimum-depth (Min-Z) selection and gradient-based edge detectors on depth (Canny-depth) and RGB images (Canny-RGB)~\cite{Canny}—canonical depth-extrema and photometric strategies for curvilinear structure extraction. Note that learning-based baselines ~\cite{Wang2023WeldSeamTracking,inproceedings,s24144690,article,zhang2022mobile,chen2023} were excluded from this comparison, as they lack metric, depth-based centerline output and no public in-vessel weld dataset exists for unbiased retraining.
+
+% \rd{Learning-based baselines were omitted: published trackers~\cite{Wang2023WeldSeamTracking,inproceedings,s24144690,article,zhang2022mobile,chen2023}  lack metric depth-based centerline output, and no public in-vessel weld dataset exists for unbiased retraining; Min-Z and Canny represent their underlying depth-extrema and gradient primitives.}
+
+As shown in Table~\ref{tab:baseline}, our proposed method achieved lower geometric error and substantially higher success rates. Gradient-based approaches exhibited unstable extraction on curved metallic surfaces, yielding low valid-detection rates; their favorable angular errors, computed over a small surviving subset, did not reflect overall robustness.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Baseline comparison on 300 held-out annotated frames}}
+\label{tab:baseline}
+\begin{tabular}{lccc}
+\toprule
+Method        & MAE (mm)$\downarrow$ & Angular Error ($^\circ$)$\downarrow$ & Success (\%)$\uparrow$ \\
+\midrule
+Min-Z         & 1.13         & 1.60 & 55.7 \\
+Canny-depth & 0.83          & 26.9 & 7.0  \\
+Canny-RGB   & 1.03          & 2.5 & 7.5  \\
+\textbf{Ours} & \textbf{0.87} & \textbf{1.4} & \textbf{74.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Per-Geometry Breakdown}
+Table~\ref{tab:geometry} reports per-frame results by seam geometry, averaged over five runs each. Longitudinal seams yielded an approximately 30\% lower MAE than circumferential ones (0.76 vs.\ 1.10 mm), which is consistent with their simpler, planar geometry. Conversely, the angular error was lower on circumferential seams (0.90$^\circ$ vs.\ 1.61$^\circ$), indicating that lateral localization and direction-estimation errors are not directly coupled across seam geometries. Detection reliability (F1 and Cov.) remained comparable, indicating generalization without geometry-specific tuning.
+
+% (3.39 vs.\ 7.69\,mm)
+% (3.33$^\circ$ vs.\ 1.51$^\circ$)
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Per-frame localization by seam geometry}}
+\label{tab:geometry}
+\begin{tabular}{lccccc}
+\toprule
+Geometry & MAE & P95 & Angular Error & F1 & Cov. \\
+         & (mm) & (mm) & ($^\circ$) &    & (\%) \\
+\midrule
+Longitudinal    & \textbf{0.76} & \textbf{1.66} & 1.61 & \textbf{0.676} & 83.5 \\
+Circumferential & 1.10        & 2.06           & \textbf{0.90} & 0.650 & \textbf{87.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Ablation Study}
+Table~\ref{tab:ablation} presents the impact of removing individual components, evaluated on the same 300-frame held-out set as Table~\ref{tab:baseline}, for circumferential (C) and longitudinal (L) seams. \textbf{Plane alignment} was the most critical: without it, the circumferential MAE increased from 0.87 to 1.64 mm and the F1-score dropped below 0.15, indicating that raw depth profiles required surface normalization. Removing \textbf{RANSAC line fitting} mainly increased large-error outliers (P95 0.4–0.6 mm), with a smaller effect on MAE. \textbf{Matched filtering} provided a modest but consistent improvement across all metrics, while \textbf{Sub-pixel refinement} yielded only marginal gains, suggesting that near-pixel accuracy was largely achieved by the preceding stages.
+
+% Table~\ref{tab:ablation} summarizes the effect of removing individual pipeline components, reported separately for circumferential (C) and longitudinal (L). The \textbf{Plane alignment} is the most critical component: removal nearly doubles circumferential MAE (0.87$\to$1.64\,mm) and collapses F1 below 0.15, confirming that raw depth profiles require surface normalization. \textbf{RANSAC line fitting} primarily suppresses tail errors (P95 increases 4--6\,mm) with less effect on MAE. \textbf{Matched filtering} provides a modest but consistent gain across all metrics. \textbf{Sub-pixel refinement} yields marginal improvements, suggesting preceding stages already achieve near-pixel accuracy.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Ablation study}}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{MAE (mm)$\downarrow$}
+ & \multicolumn{2}{c}{P95 (mm)$\downarrow$}
+ & \multicolumn{2}{c}{F1$\uparrow$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Configuration & C & L & C & L & C & L \\
+\midrule
+Full pipeline          & 0.87 & \textbf{0.76} & 1.29   & \textbf{1.16} & \textbf{0.650} & \textbf{0.676} \\
+$-$ Plane alignment    & 1.64& 1.31 & 1.82 & 1.50 & 0.057 & 0.149 \\
+$-$ RANSAC line fit    & 1.13 & 0.90  & 1.74 & 1.82 & 0.574 & 0.500 \\
+$-$ Matched filtering     & 0.88  & 0.84  & 1.23 & 1.26 & 0.599 & 0.475 \\
+$-$ Sub-pixel refinement   & \textbf{0.83}  & 0.97  & \textbf{1.10} & 1.41 & 0.634 & 0.466 \\
+% $-$ Detrending         & 1.98  & 1.02  & 3.71  & 2.04  & 0.132 & 0.037 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{8.5cm}
+C: circumferential, L: longitudinal. $-$: removes one component from the full pipeline. 
+\end{minipage}
+\end{table}
+
+% ==================================================
+\subsection{Global Seam Trajectory and Target-Point Localization}
+
+The seam-constrained reconstruction (Modules 1–2) achieved a global map-level deviation of 13.59 mm MAE (P95 = 28.87 mm) and a Frechet distance of 43.31 mm~\cite{frechet1906}, computed against a reference polyline along the physical seam centerline measured with a flexible tape. This metric reflected accumulated odometry drift and global alignment consistency, rather than per-frame lateral extraction accuracy. With Module~3, the mean deviation decreased from 13.59 to 13.37\,mm and the tail error from P95~28.87 to 26.06\,mm, indicating improved geometric consistency at the global map scale (Fig.~\ref{fig:module_2}).
+
+For target-point localization, visual markers placed at 30\,cm intervals along the seam were measured via flexible tape aligned with the weld centerline; each detected marker was projected onto the reconstructed 3D seam curve, and arc-length deviation computed as $e_i = |\hat{s}_i - s_i^{\mathrm{gt}}|$.
+
+
+Across all runs, the marker localization MAE was 2.60~cm with 96.7\% ordering consistency (${\approx}$ 8.7\% of the 30~cm spacing). This precision is sufficient to re-identify reference points at this interval and support defect re-localization across inspection visits. In the next development phase, we will validate the system performance against task-specific repair tolerances.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Picture/module_2.pdf}
+    \caption{
+    \textbf{MAE comparison of global seam reconstruction.} (\textbf{A}) Raw FAST-LIO2 trajectory (blue) compared with the compensated seam path (orange) of the vessel (see Fig. \ref{fig:exp_setup}), obtained by fusing lateral seam offsets with robot poses and applying ordering and Savitzky–Golay smoothing (Modules 1–3). The resulting trajectory forms a single geometrically consistent seam curve, improving visual coherence and interpretability. (\textbf{B}) The progressive reduction in MAE indicates that incorporating seam-based geometric constraints enhances global consistency while improving trajectory continuity and clarity.
+    }
+\label{fig:module_2}
+\end{figure}

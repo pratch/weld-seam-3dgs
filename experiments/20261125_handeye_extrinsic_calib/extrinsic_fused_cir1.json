@@ -1,0 +1,120 @@
+{
+  "description": "T_body_cam from LiDAR-anchored visual BA (OpenCV camera -> FAST-LIO2 body/IMU)",
+  "R_body_cam": [
+    [
+      -0.033431199497156554,
+      -0.9993755579949267,
+      -0.011438924010168274
+    ],
+    [
+      -0.9991487987040742,
+      0.03314248438910313,
+      0.024561225065608504
+    ],
+    [
+      -0.024166773644546335,
+      0.012250298398289743,
+      -0.9996328812322883
+    ]
+  ],
+  "t_body_cam_m": [
+    0.05149397194712434,
+    -0.011928895626943634,
+    -0.016199523532502286
+  ],
+  "q_body_cam_xyzw": [
+    -0.6951724961018719,
+    0.7187152713555186,
+    0.012804626856776883,
+    0.004427292052099071
+  ],
+  "camera_axes_in_body": {
+    "x_cam": [
+      -0.0334,
+      -0.9991,
+      -0.0242
+    ],
+    "y_cam": [
+      -0.9994,
+      0.0331,
+      0.0123
+    ],
+    "z_cam": [
+      -0.0114,
+      0.0246,
+      -0.9996
+    ]
+  },
+  "correction_from_nominal_deg": 2.459747999466151,
+  "std_from_extrinsic_fit": {
+    "rot_deg": [
+      0.017465232019455754,
+      0.014460119343237036,
+      0.01488166922168879
+    ],
+    "t_mm": [
+      0.33413153616328656,
+      0.29146299595749664,
+      0.3159088519910441
+    ],
+    "dt_ms": 4.998998666201608
+  },
+  "time_offset_s": -0.06796503877301331,
+  "time_offset_note": "LIO time = retimed exposure tau (frame_times_cir1.npz) + time_offset_s",
+  "settings": {
+    "matches": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/matches_cir1_long_zj.npz",
+    "frame_times": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/frame_times_cir1.npz",
+    "odom": "/ist-nas/users/pratchp/projects/robotics/preprocess/output/odometry/cir1/odometry.csv",
+    "init_extrinsic": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/extrinsic_cir1_retimed.json",
+    "out": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/fused_poses_cir1.npz",
+    "per_pair": 25,
+    "max_gap": 11,
+    "smooth": 9,
+    "sigma_t_mm": 3.0,
+    "sigma_r_deg": 0.15,
+    "sigma_z_mm": 0.5,
+    "alternate": 2,
+    "max_nfev": 40
+  },
+  "report": {
+    "init_LIO_only": {
+      "median": 7.378314262812248,
+      "rmse": 88.6102895646801,
+      "p90": 36.08008733345067,
+      "frac_lt_1px": 0.020736078933112027,
+      "frac_lt_2px": 0.07819541938978987
+    },
+    "fused_inliers": {
+      "median": 0.7419603220742129,
+      "rmse": 1.104518178997313,
+      "p90": 1.8307422861895821,
+      "frac_lt_1px": 0.6430652719777638,
+      "frac_lt_2px": 0.9267788325970486
+    },
+    "fused_all": {
+      "median": 0.8835043180966514,
+      "rmse": 93.09911660385214,
+      "p90": 42.82235021594743,
+      "frac_lt_1px": 0.5523704139147273,
+      "frac_lt_2px": 0.7967426259552544
+    },
+    "inlier_fraction": 0.8584091197252095,
+    "per_gap_median_px": {
+      "1": 0.7686255029458171,
+      "2": 0.7890698800552077,
+      "3": 0.780320560433014,
+      "5": 0.6162907353771137,
+      "8": 0.5000806944491496,
+      "11": 0.5007796599102393
+    },
+    "fused_vs_LIO_dev_mm": {
+      "median": 2.4324932959323977,
+      "p95": 10.334311969278481,
+      "max": 68.08331505365581
+    },
+    "fused_vs_LIO_dev_deg": {
+      "median": 0.0632894681498222,
+      "p95": 0.2489988142374227
+    }
+  }
+}

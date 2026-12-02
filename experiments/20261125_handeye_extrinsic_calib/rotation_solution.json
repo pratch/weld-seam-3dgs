@@ -1,0 +1,91 @@
+{
+  "prev_agent_Rz_matrix": {
+    "trans_dir_err_deg_median": 12.883084112747119,
+    "rot_axis_err_deg_median": 165.85401697748387,
+    "normal_err_deg_median": 166.12341938165804
+  },
+  "nominal_concave": {
+    "trans_dir_err_deg_median": 5.5233191264171975,
+    "rot_axis_err_deg_median": 9.392966599489867,
+    "normal_err_deg_median": 8.406093285337109
+  },
+  "trans+rot": {
+    "R_body_cam": [
+      [
+        -0.02772,
+        -0.99818,
+        -0.05347
+      ],
+      [
+        -0.99946,
+        0.02674,
+        0.01889
+      ],
+      [
+        -0.01742,
+        0.05397,
+        -0.99839
+      ]
+    ],
+    "delta_from_nominal_deg": 3.6065598445974545,
+    "trans_dir_err_deg_median": 4.05199407993035,
+    "rot_axis_err_deg_median": 8.999213902852444,
+    "normal_err_deg_median": 7.326811683288135
+  },
+  "trans+normal": {
+    "R_body_cam": [
+      [
+        -0.02226,
+        -0.99856,
+        -0.04882
+      ],
+      [
+        -0.9946,
+        0.01717,
+        0.10232
+      ],
+      [
+        -0.10134,
+        0.05083,
+        -0.99355
+      ]
+    ],
+    "delta_from_nominal_deg": 6.607592530206122,
+    "trans_dir_err_deg_median": 4.085545666584681,
+    "rot_axis_err_deg_median": 9.782636126232921,
+    "normal_err_deg_median": 4.992066701861942
+  },
+  "all": {
+    "R_body_cam": [
+      [
+        -0.02373,
+        -0.99857,
+        -0.04796
+      ],
+      [
+        -0.99661,
+        0.01985,
+        0.07979
+      ],
+      [
+        -0.07873,
+        0.04969,
+        -0.99566
+      ]
+    ],
+    "delta_from_nominal_deg": 5.486337798745565,
+    "trans_dir_err_deg_median": 4.0896596423939755,
+    "rot_axis_err_deg_median": 9.305408017257662,
+    "normal_err_deg_median": 5.393929818765487
+  },
+  "pairwise_solution_spread_deg": {
+    "trans+rot|trans+normal": 4.82989817125948,
+    "trans+rot|all": 3.531537692236679,
+    "trans+normal|all": 1.3057670866190902
+  },
+  "all_bootstrap_std_deg": [
+    0.06337552543265312,
+    0.2553375042036457,
+    0.06842635061392591
+  ]
+}

@@ -2,8 +2,18 @@
 """
 Align FAST-LIO2 Odometry with Extracted Camera Frames to generate transforms.json (standard 3DGS format).
 Pure Python + NumPy implementation (Zero external dependencies).
+
+Camera convention: transform_matrix is camera-to-world with OpenCV camera axes
+(x right, y down, z forward) -- export_to_colmap.py inverts it directly.
+
+IMPORTANT (HERO 2.1 / cir1): the camera-to-body extrinsic is NOT identity. The data-driven
+calibration in experiments/20261125_handeye_extrinsic_calib/ found
+    X_cam = -Y_body, Y_cam = -X_body, Z_cam = -Z_body   (+ ~4 deg refinement, ~5 cm lever arm)
+Pass it with --extrinsic <extrinsic json>. Also, D405 header stamps are host publish
+times; pass --frame-times <frame_times npz> (retime_frames.py) for true exposure times.
 """
 
+import argparse
 import sys
 import json
 import re
@@ -65,8 +75,13 @@ def generate_transforms_json(
     width: int = 640,
     height: int = 480,
     t_cam_body = (0.0, 0.0, 0.0),
-    q_cam_body = (0.0, 0.0, 0.0, 1.0)
+    q_cam_body = (0.0, 0.0, 0.0, 1.0),
+    frame_times: dict = None,
+    time_offset: float = 0.0,
 ):
+    """t_cam_body / q_cam_body ([x, y, z, w]) define T_body_cam: camera coords -> body coords.
+    frame_times: optional {image filename: exposure time [s]} overriding filename stamps.
+    time_offset: added to every image time before looking up the odometry (LIO clock)."""
     images_dir = Path(images_dir_str)
     odom_csv = Path(odometry_csv_str)
     out_json = Path(output_json_str)
@@ -92,9 +107,13 @@ def generate_transforms_json(
     skipped = 0
 
     for img_path in image_files:
-        t_img = parse_timestamp_from_filename(img_path.name)
+        if frame_times is not None:
+            t_img = frame_times.get(img_path.name)
+        else:
+            t_img = parse_timestamp_from_filename(img_path.name)
         if t_img is None:
             continue
+        t_img = t_img + time_offset
 
         if t_img < min_t or t_img > max_t:
             skipped += 1
@@ -133,6 +152,9 @@ def generate_transforms_json(
 
     data = {
         "camera_model": "PINHOLE",
+        "camera_convention": "OPENCV",
+        "T_body_cam": T_cam_body.tolist(),
+        "time_offset_s": time_offset,
         "fl_x": fx,
         "fl_y": fy,
         "cx": cx,
@@ -149,8 +171,32 @@ def generate_transforms_json(
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
-        print("Usage: python align_poses_to_3dgs.py <images_dir> <odometry.csv> <output_transforms.json>")
-        sys.exit(1)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("images_dir")
+    ap.add_argument("odometry_csv")
+    ap.add_argument("output_json")
+    ap.add_argument("--extrinsic", default=None,
+                    help="JSON with R_body_cam (3x3) or q_body_cam_xyzw, t_body_cam_m, and optional time_offset_s")
+    ap.add_argument("--frame-times", default=None,
+                    help="npz with 'names' and 'tau' (re-timed exposure times, retime_frames.py)")
+    args = ap.parse_args()
 
-    generate_transforms_json(sys.argv[1], sys.argv[2], sys.argv[3])
+    kw = {}
+    if args.extrinsic:
+        ext = json.loads(Path(args.extrinsic).read_text())
+        if "q_body_cam_xyzw" in ext:
+            kw["q_cam_body"] = tuple(ext["q_body_cam_xyzw"])
+        else:  # rotation matrix -> quaternion [x, y, z, w]
+            Rm = np.array(ext["R_body_cam"])
+            w = np.sqrt(max(1e-12, 1.0 + np.trace(Rm))) / 2.0
+            kw["q_cam_body"] = ((Rm[2, 1] - Rm[1, 2]) / (4 * w), (Rm[0, 2] - Rm[2, 0]) / (4 * w),
+                                (Rm[1, 0] - Rm[0, 1]) / (4 * w), w)
+        kw["t_cam_body"] = tuple(ext.get("t_body_cam_m", (0.0, 0.0, 0.0)))
+        kw["time_offset"] = float(ext.get("time_offset_s", 0.0))
+    else:
+        print("WARNING: no --extrinsic given; using IDENTITY camera-to-body (known wrong for HERO 2.1).")
+    if args.frame_times:
+        ft = np.load(args.frame_times)
+        kw["frame_times"] = {str(n): float(t) for n, t in zip(ft["names"], ft["tau"])}
+
+    generate_transforms_json(args.images_dir, args.odometry_csv, args.output_json, **kw)

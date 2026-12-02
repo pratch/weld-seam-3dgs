@@ -68,7 +68,12 @@ def extract_images(bag_path_str: str, topic_name: str, output_dir_str: str, max_
                     print(f"Unsupported encoding: {encoding}")
                     continue
 
-                filename = out_dir / f"frame_{saved:05d}_{timestamp}.png"
+                # Use hardware sensor timestamp msg.header.stamp if available for exact SLAM sync
+                if hasattr(msg, "header") and hasattr(msg.header, "stamp"):
+                    img_stamp = int(msg.header.stamp.sec * 1e9 + msg.header.stamp.nanosec)
+                else:
+                    img_stamp = timestamp
+                filename = out_dir / f"frame_{saved:05d}_{img_stamp}.png"
                 cv2.imwrite(str(filename), img)
                 saved += 1
 

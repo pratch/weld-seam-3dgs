@@ -1,0 +1,3544 @@
+{
+  "oracle_validation": {
+    "n_consensus_frames": 615,
+    "n_3d_points": 15770,
+    "cylinder_radius_m": 1.2242,
+    "plane_svd_residual_med_mm": 0.69,
+    "plane_svd_residual_p95_mm": 1.89,
+    "oracle_vs_consensus_med_mm": 0.39,
+    "oracle_vs_consensus_p95_mm": 1.21
+  },
+  "fov_geometry_breakdown_1016": {
+    "total_frames": 1016,
+    "physically_out_of_fov_u_outside_0_640": {
+      "count": 2,
+      "ranges": [
+        [
+          964,
+          965
+        ]
+      ]
+    },
+    "extreme_border_u_lt20_or_gt620": {
+      "count": 21,
+      "ranges": [
+        [
+          178,
+          179
+        ],
+        [
+          662,
+          679
+        ],
+        [
+          963,
+          963
+        ]
+      ]
+    },
+    "paper_edge_ignore_zone_u_lt46_or_gt594": {
+      "count": 98,
+      "ranges": [
+        [
+          175,
+          180
+        ],
+        [
+          490,
+          556
+        ],
+        [
+          660,
+          681
+        ],
+        [
+          962,
+          963
+        ],
+        [
+          966,
+          966
+        ]
+      ]
+    },
+    "adaptive_sigma20_edge_zone_u_lt65_or_gt575": {
+      "count": 127,
+      "ranges": [
+        [
+          172,
+          180
+        ],
+        [
+          484,
+          558
+        ],
+        [
+          660,
+          682
+        ],
+        [
+          946,
+          963
+        ],
+        [
+          966,
+          967
+        ]
+      ]
+    },
+    "clean_interior_roi46_u_46_to_594": 916
+  },
+  "group_A_pgsr_33_missed_frames": {
+    "total": 33,
+    "counts": {
+      "A1_out_of_roi_border": 4,
+      "A2_zmin_070_standoff_clip": 11,
+      "A3_left_blindzone_cliff_warp": 13,
+      "A4_pgsr_surface_holes_floaters": 5
+    },
+    "percentages": {
+      "A1_out_of_roi_border": 12.1,
+      "A2_zmin_070_standoff_clip": 33.3,
+      "A3_left_blindzone_cliff_warp": 39.4,
+      "A4_pgsr_surface_holes_floaters": 15.2
+    },
+    "indices_by_category": {
+      "A1_out_of_roi_border": [
+        466,
+        558,
+        672,
+        682
+      ],
+      "A2_zmin_070_standoff_clip": [
+        401,
+        402,
+        405,
+        651,
+        655,
+        657,
+        658,
+        659,
+        808,
+        810,
+        815
+      ],
+      "A3_left_blindzone_cliff_warp": [
+        161,
+        162,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        943
+      ],
+      "A4_pgsr_surface_holes_floaters": [
+        241,
+        242,
+        243,
+        267,
+        399
+      ]
+    },
+    "ranges_by_category": {
+      "A1_out_of_roi_border": [
+        [
+          466,
+          466
+        ],
+        [
+          558,
+          558
+        ],
+        [
+          672,
+          672
+        ],
+        [
+          682,
+          682
+        ]
+      ],
+      "A2_zmin_070_standoff_clip": [
+        [
+          401,
+          402
+        ],
+        [
+          405,
+          405
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          657,
+          659
+        ],
+        [
+          808,
+          808
+        ],
+        [
+          810,
+          810
+        ],
+        [
+          815,
+          815
+        ]
+      ],
+      "A3_left_blindzone_cliff_warp": [
+        [
+          161,
+          162
+        ],
+        [
+          182,
+          191
+        ],
+        [
+          943,
+          943
+        ]
+      ],
+      "A4_pgsr_surface_holes_floaters": [
+        [
+          241,
+          243
+        ],
+        [
+          267,
+          267
+        ],
+        [
+          399,
+          399
+        ]
+      ]
+    },
+    "recovered_to_true_seam_by_V1_zmin060": 21,
+    "recovered_to_true_seam_by_V2_edge20": 22,
+    "recovered_to_true_seam_by_V3_cliff_trim": 14,
+    "recovered_to_true_seam_by_any_detector_fix": 27,
+    "records": [
+      {
+        "idx": 161,
+        "file_name": "frame_00214_1395550410528.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 90.8,
+        "oracle_err_mm": -43.48,
+        "d405_err_mm": -38.83,
+        "m2d_err_mm": -44.8,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 21.6,
+        "pgsr_in_range_pct": 78.4,
+        "pgsr_med_mm": 73.4,
+        "pgsr_left_cliff_px": 105,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 0.0,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      },
+      {
+        "idx": 162,
+        "file_name": "frame_00215_1395696811328.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 84.5,
+        "oracle_err_mm": -44.7,
+        "d405_err_mm": -42.0,
+        "m2d_err_mm": -44.9,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 21.3,
+        "pgsr_in_range_pct": 78.7,
+        "pgsr_med_mm": 73.7,
+        "pgsr_left_cliff_px": 101,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 0.0,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      },
+      {
+        "idx": 182,
+        "file_name": "frame_00235_1398689009280.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 64.9,
+        "oracle_err_mm": -48.71,
+        "d405_err_mm": null,
+        "m2d_err_mm": -52.6,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 19.9,
+        "pgsr_in_range_pct": 80.1,
+        "pgsr_med_mm": 72.7,
+        "pgsr_left_cliff_px": 72,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.2,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 183,
+        "file_name": "frame_00236_1398842279008.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 77.5,
+        "oracle_err_mm": -45.74,
+        "d405_err_mm": -43.6,
+        "m2d_err_mm": -50.5,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 28.2,
+        "pgsr_in_range_pct": 71.8,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 98,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.5,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 184,
+        "file_name": "frame_00237_1398992567328.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 80.3,
+        "oracle_err_mm": -45.11,
+        "d405_err_mm": -42.84,
+        "m2d_err_mm": -49.9,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 29.4,
+        "pgsr_in_range_pct": 70.6,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 104,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.5,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 185,
+        "file_name": "frame_00238_1399144022848.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 83.5,
+        "oracle_err_mm": -44.49,
+        "d405_err_mm": -42.32,
+        "m2d_err_mm": -49.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 29.7,
+        "pgsr_in_range_pct": 70.3,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 109,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.5,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 186,
+        "file_name": "frame_00239_1399294014720.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 84.8,
+        "oracle_err_mm": -44.23,
+        "d405_err_mm": -41.92,
+        "m2d_err_mm": -49.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 29.9,
+        "pgsr_in_range_pct": 70.1,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 111,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.5,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 187,
+        "file_name": "frame_00240_1399443758848.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 88.2,
+        "oracle_err_mm": -43.55,
+        "d405_err_mm": -40.92,
+        "m2d_err_mm": -48.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 31.1,
+        "pgsr_in_range_pct": 68.9,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 117,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 188,
+        "file_name": "frame_00241_1399593540608.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 89.6,
+        "oracle_err_mm": -43.24,
+        "d405_err_mm": -40.96,
+        "m2d_err_mm": -48.0,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 31.4,
+        "pgsr_in_range_pct": 68.6,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 120,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 189,
+        "file_name": "frame_00242_1399743756928.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 90.7,
+        "oracle_err_mm": -43.03,
+        "d405_err_mm": -40.08,
+        "m2d_err_mm": -47.7,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 31.6,
+        "pgsr_in_range_pct": 68.4,
+        "pgsr_med_mm": 71.8,
+        "pgsr_left_cliff_px": 121,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 1.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 190,
+        "file_name": "frame_00243_1399891340192.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 112.3,
+        "oracle_err_mm": -38.9,
+        "d405_err_mm": null,
+        "m2d_err_mm": -40.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 28.8,
+        "pgsr_in_range_pct": 71.2,
+        "pgsr_med_mm": 72.6,
+        "pgsr_left_cliff_px": 118,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 2.8,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 191,
+        "file_name": "frame_00244_1400034206880.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 117.5,
+        "oracle_err_mm": -37.85,
+        "d405_err_mm": -37.38,
+        "m2d_err_mm": -37.6,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 28.2,
+        "pgsr_in_range_pct": 71.8,
+        "pgsr_med_mm": 72.4,
+        "pgsr_left_cliff_px": 120,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 2.3,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 241,
+        "file_name": "frame_00294_1407604430496.png",
+        "is_val": false,
+        "category": "A4_pgsr_surface_holes_floaters",
+        "oracle_u_px": 183.5,
+        "oracle_err_mm": -26.11,
+        "d405_err_mm": -26.32,
+        "m2d_err_mm": -23.9,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 27.1,
+        "pgsr_in_range_pct": 72.9,
+        "pgsr_med_mm": 75.1,
+        "pgsr_left_cliff_px": 169,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 5.9,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 242,
+        "file_name": "frame_00295_1407762761376.png",
+        "is_val": false,
+        "category": "A4_pgsr_surface_holes_floaters",
+        "oracle_u_px": 190.1,
+        "oracle_err_mm": -24.81,
+        "d405_err_mm": -25.07,
+        "m2d_err_mm": -22.0,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 29.8,
+        "pgsr_in_range_pct": 70.2,
+        "pgsr_med_mm": 75.1,
+        "pgsr_left_cliff_px": 185,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 9.5,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 243,
+        "file_name": "frame_00296_1407921516640.png",
+        "is_val": false,
+        "category": "A4_pgsr_surface_holes_floaters",
+        "oracle_u_px": 189.6,
+        "oracle_err_mm": -24.9,
+        "d405_err_mm": -24.72,
+        "m2d_err_mm": -22.0,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 29.3,
+        "pgsr_in_range_pct": 70.7,
+        "pgsr_med_mm": 75.1,
+        "pgsr_left_cliff_px": 182,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 8.8,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 267,
+        "file_name": "frame_00320_1411534045856.png",
+        "is_val": false,
+        "category": "A4_pgsr_surface_holes_floaters",
+        "oracle_u_px": 285.6,
+        "oracle_err_mm": -5.58,
+        "d405_err_mm": -7.2,
+        "m2d_err_mm": -7.2,
+        "pgsr_hole_pct": 8.3,
+        "pgsr_lt07_pct": 34.0,
+        "pgsr_in_range_pct": 57.7,
+        "pgsr_med_mm": 70.1,
+        "pgsr_left_cliff_px": 69,
+        "pgsr_interior_hole_pct": 8.5,
+        "pgsr_interior_floater_pct": 1.6,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 399,
+        "file_name": "frame_00454_1432300130304.png",
+        "is_val": false,
+        "category": "A4_pgsr_surface_holes_floaters",
+        "oracle_u_px": 410.3,
+        "oracle_err_mm": 19.19,
+        "d405_err_mm": 18.38,
+        "m2d_err_mm": 20.0,
+        "pgsr_hole_pct": 0.2,
+        "pgsr_lt07_pct": 33.6,
+        "pgsr_in_range_pct": 66.2,
+        "pgsr_med_mm": 72.7,
+        "pgsr_left_cliff_px": 65,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 19.4,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 401,
+        "file_name": "frame_00456_1432613648160.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 412.5,
+        "oracle_err_mm": 19.65,
+        "d405_err_mm": 18.69,
+        "m2d_err_mm": 21.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 49.4,
+        "pgsr_in_range_pct": 50.6,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 87,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 37.0,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 402,
+        "file_name": "frame_00457_1432769977856.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 413.9,
+        "oracle_err_mm": 19.92,
+        "d405_err_mm": 18.91,
+        "m2d_err_mm": 22.5,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 52.9,
+        "pgsr_in_range_pct": 47.1,
+        "pgsr_med_mm": 71.8,
+        "pgsr_left_cliff_px": 92,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 39.7,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 405,
+        "file_name": "frame_00460_1433239435648.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 418.4,
+        "oracle_err_mm": 20.83,
+        "d405_err_mm": 20.57,
+        "m2d_err_mm": 25.5,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 55.7,
+        "pgsr_in_range_pct": 44.3,
+        "pgsr_med_mm": 71.6,
+        "pgsr_left_cliff_px": 110,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 38.6,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 466,
+        "file_name": "frame_00531_1444387205216.png",
+        "is_val": false,
+        "category": "A1_out_of_roi_border",
+        "oracle_u_px": 562.7,
+        "oracle_err_mm": 50.02,
+        "d405_err_mm": 49.91,
+        "m2d_err_mm": 50.0,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 13.3,
+        "pgsr_in_range_pct": 86.7,
+        "pgsr_med_mm": 75.4,
+        "pgsr_left_cliff_px": 45,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 0.2,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 558,
+        "file_name": "frame_00635_1460202258368.png",
+        "is_val": false,
+        "category": "A1_out_of_roi_border",
+        "oracle_u_px": 611.4,
+        "oracle_err_mm": 57.65,
+        "d405_err_mm": 32.87,
+        "m2d_err_mm": -2.1,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 28.7,
+        "pgsr_in_range_pct": 71.3,
+        "pgsr_med_mm": 71.6,
+        "pgsr_left_cliff_px": 106,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 0.1,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 651,
+        "file_name": "frame_00755_1477138327936.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 175.8,
+        "oracle_err_mm": -24.88,
+        "d405_err_mm": -27.97,
+        "m2d_err_mm": 22.6,
+        "pgsr_hole_pct": 0.3,
+        "pgsr_lt07_pct": 73.5,
+        "pgsr_in_range_pct": 26.2,
+        "pgsr_med_mm": 66.8,
+        "pgsr_left_cliff_px": 177,
+        "pgsr_interior_hole_pct": 0.2,
+        "pgsr_interior_floater_pct": 23.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 655,
+        "file_name": "frame_00760_1477804984480.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 176.3,
+        "oracle_err_mm": -24.72,
+        "d405_err_mm": -31.69,
+        "m2d_err_mm": null,
+        "pgsr_hole_pct": 0.4,
+        "pgsr_lt07_pct": 72.2,
+        "pgsr_in_range_pct": 27.5,
+        "pgsr_med_mm": 66.6,
+        "pgsr_left_cliff_px": 162,
+        "pgsr_interior_hole_pct": 0.3,
+        "pgsr_interior_floater_pct": 28.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 657,
+        "file_name": "frame_00763_1478205001664.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 174.3,
+        "oracle_err_mm": -25.06,
+        "d405_err_mm": -34.21,
+        "m2d_err_mm": 23.2,
+        "pgsr_hole_pct": 0.4,
+        "pgsr_lt07_pct": 72.0,
+        "pgsr_in_range_pct": 27.6,
+        "pgsr_med_mm": 66.6,
+        "pgsr_left_cliff_px": 169,
+        "pgsr_interior_hole_pct": 0.3,
+        "pgsr_interior_floater_pct": 28.7,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 658,
+        "file_name": "frame_00764_1478338466880.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 169.7,
+        "oracle_err_mm": -25.89,
+        "d405_err_mm": -35.19,
+        "m2d_err_mm": 22.3,
+        "pgsr_hole_pct": 2.1,
+        "pgsr_lt07_pct": 75.4,
+        "pgsr_in_range_pct": 22.5,
+        "pgsr_med_mm": 66.0,
+        "pgsr_left_cliff_px": 174,
+        "pgsr_interior_hole_pct": 2.2,
+        "pgsr_interior_floater_pct": 30.7,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 659,
+        "file_name": "frame_00765_1478471800288.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 160.8,
+        "oracle_err_mm": -27.21,
+        "d405_err_mm": -36.46,
+        "m2d_err_mm": 21.5,
+        "pgsr_hole_pct": 2.3,
+        "pgsr_lt07_pct": 81.6,
+        "pgsr_in_range_pct": 16.1,
+        "pgsr_med_mm": 65.2,
+        "pgsr_left_cliff_px": 180,
+        "pgsr_interior_hole_pct": 2.5,
+        "pgsr_interior_floater_pct": 36.4,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      },
+      {
+        "idx": 672,
+        "file_name": "frame_00781_1480789011328.png",
+        "is_val": true,
+        "category": "A1_out_of_roi_border",
+        "oracle_u_px": 7.2,
+        "oracle_err_mm": -61.71,
+        "d405_err_mm": -32.95,
+        "m2d_err_mm": 34.3,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 21.5,
+        "pgsr_in_range_pct": 78.5,
+        "pgsr_med_mm": 74.3,
+        "pgsr_left_cliff_px": 0,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 11.4,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      },
+      {
+        "idx": 682,
+        "file_name": "frame_00791_1482279782656.png",
+        "is_val": false,
+        "category": "A1_out_of_roi_border",
+        "oracle_u_px": 61.2,
+        "oracle_err_mm": -49.35,
+        "d405_err_mm": null,
+        "m2d_err_mm": -48.1,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 32.9,
+        "pgsr_in_range_pct": 67.1,
+        "pgsr_med_mm": 71.9,
+        "pgsr_left_cliff_px": 0,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 24.0,
+        "detector_fail_stage": "lift_3d_nan_at_inliers",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      },
+      {
+        "idx": 808,
+        "file_name": "frame_00950_1506106075328.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 395.4,
+        "oracle_err_mm": 16.02,
+        "d405_err_mm": 18.24,
+        "m2d_err_mm": 18.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 51.8,
+        "pgsr_in_range_pct": 48.2,
+        "pgsr_med_mm": 70.8,
+        "pgsr_left_cliff_px": 116,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 29.4,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 810,
+        "file_name": "frame_00952_1506400810112.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 395.6,
+        "oracle_err_mm": 16.07,
+        "d405_err_mm": 17.69,
+        "m2d_err_mm": 18.2,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 45.1,
+        "pgsr_in_range_pct": 54.9,
+        "pgsr_med_mm": 71.3,
+        "pgsr_left_cliff_px": 120,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 19.7,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": true,
+        "fixed_by_V2_edge20": true,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 815,
+        "file_name": "frame_00958_1507290633312.png",
+        "is_val": false,
+        "category": "A2_zmin_070_standoff_clip",
+        "oracle_u_px": 392.9,
+        "oracle_err_mm": 15.59,
+        "d405_err_mm": 15.6,
+        "m2d_err_mm": 17.4,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 54.7,
+        "pgsr_in_range_pct": 45.3,
+        "pgsr_med_mm": 70.7,
+        "pgsr_left_cliff_px": 115,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 33.0,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": true,
+        "fixed_by_any_detector_ablation": true
+      },
+      {
+        "idx": 943,
+        "file_name": "frame_01087_1526593330912.png",
+        "is_val": false,
+        "category": "A3_left_blindzone_cliff_warp",
+        "oracle_u_px": 74.0,
+        "oracle_err_mm": -46.73,
+        "d405_err_mm": null,
+        "m2d_err_mm": -23.8,
+        "pgsr_hole_pct": 0.0,
+        "pgsr_lt07_pct": 15.6,
+        "pgsr_in_range_pct": 84.4,
+        "pgsr_med_mm": 73.0,
+        "pgsr_left_cliff_px": 0,
+        "pgsr_interior_hole_pct": 0.0,
+        "pgsr_interior_floater_pct": 0.0,
+        "detector_fail_stage": "ok",
+        "fixed_by_V1_zmin060": false,
+        "fixed_by_V2_edge20": false,
+        "fixed_by_V3_cliff_trim": false,
+        "fixed_by_any_detector_ablation": false
+      }
+    ]
+  },
+  "group_B_d405_50_missed_frames": {
+    "total": 50,
+    "d405_failure_causes": {
+      "B1_seam_in_d405_left_stereo_blindzone": {
+        "count": 45,
+        "ranges": [
+          [
+            163,
+            163
+          ],
+          [
+            165,
+            168
+          ],
+          [
+            181,
+            182
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            205,
+            220
+          ],
+          [
+            222,
+            223
+          ],
+          [
+            682,
+            682
+          ],
+          [
+            932,
+            932
+          ],
+          [
+            934,
+            945
+          ],
+          [
+            954,
+            955
+          ],
+          [
+            959,
+            959
+          ],
+          [
+            967,
+            968
+          ]
+        ]
+      },
+      "B2_seam_at_extreme_left_border_or_out_fov": {
+        "count": 4,
+        "ranges": [
+          [
+            962,
+            963
+          ],
+          [
+            965,
+            966
+          ]
+        ]
+      },
+      "B3_specular_glare_plus_left_swerve": {
+        "count": 1,
+        "ranges": [
+          [
+            933,
+            933
+          ]
+        ]
+      }
+    },
+    "pgsr_verification": {
+      "true_seam_locked": {
+        "count": 30,
+        "pct": 60.0,
+        "ranges": [
+          [
+            181,
+            181
+          ],
+          [
+            205,
+            220
+          ],
+          [
+            222,
+            223
+          ],
+          [
+            932,
+            942
+          ]
+        ]
+      },
+      "hallucinated_false_line": {
+        "count": 16,
+        "pct": 32.0,
+        "ranges": [
+          [
+            163,
+            163
+          ],
+          [
+            165,
+            168
+          ],
+          [
+            944,
+            945
+          ],
+          [
+            954,
+            955
+          ],
+          [
+            959,
+            959
+          ],
+          [
+            962,
+            963
+          ],
+          [
+            965,
+            968
+          ]
+        ]
+      },
+      "no_detection": {
+        "count": 4,
+        "pct": 8.0,
+        "ranges": [
+          [
+            182,
+            182
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            682,
+            682
+          ],
+          [
+            943,
+            943
+          ]
+        ]
+      }
+    },
+    "pgsr_true_seam_rgb_edge_contrast_ratio_med": 2.53,
+    "2dgs_mcmc_verification": {
+      "true_seam_locked": {
+        "count": 42,
+        "pct": 84.0,
+        "ranges": [
+          [
+            163,
+            163
+          ],
+          [
+            165,
+            168
+          ],
+          [
+            181,
+            182
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            205,
+            220
+          ],
+          [
+            222,
+            223
+          ],
+          [
+            682,
+            682
+          ],
+          [
+            932,
+            941
+          ],
+          [
+            954,
+            955
+          ],
+          [
+            959,
+            959
+          ],
+          [
+            967,
+            968
+          ]
+        ]
+      },
+      "hallucinated_false_line": {
+        "count": 8,
+        "pct": 16.0,
+        "ranges": [
+          [
+            942,
+            945
+          ],
+          [
+            962,
+            963
+          ],
+          [
+            965,
+            966
+          ]
+        ]
+      },
+      "no_detection": {
+        "count": 0,
+        "pct": 0.0,
+        "ranges": []
+      }
+    }
+  },
+  "group_C_centerline_disagreements": {
+    "pgsr_vs_d405_gt_5mm": {
+      "total_frames": 136,
+      "in_detector_roi_frames": 71,
+      "counts": {
+        "C1_seam_outside_detector_roi_border_or_fov": 65,
+        "C2_d405_outlier_gs_tracks_true_seam": 2,
+        "C3_gs_outlier_d405_tracks_true_seam": 32,
+        "C4_both_corrupted_in_roi": 37
+      },
+      "percentages_of_total": {
+        "C1_seam_outside_detector_roi_border_or_fov": 47.8,
+        "C2_d405_outlier_gs_tracks_true_seam": 1.5,
+        "C3_gs_outlier_d405_tracks_true_seam": 23.5,
+        "C4_both_corrupted_in_roi": 27.2
+      },
+      "gs_closer_to_oracle_in_roi": "11/71 (15.5%)",
+      "d405_closer_to_oracle_in_roi": "60/71 (84.5%)",
+      "ranges": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          [
+            175,
+            180
+          ],
+          [
+            490,
+            490
+          ],
+          [
+            492,
+            494
+          ],
+          [
+            499,
+            500
+          ],
+          [
+            505,
+            521
+          ],
+          [
+            523,
+            525
+          ],
+          [
+            528,
+            528
+          ],
+          [
+            534,
+            534
+          ],
+          [
+            539,
+            544
+          ],
+          [
+            546,
+            549
+          ],
+          [
+            552,
+            556
+          ],
+          [
+            661,
+            664
+          ],
+          [
+            669,
+            670
+          ],
+          [
+            673,
+            681
+          ],
+          [
+            964,
+            964
+          ]
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          [
+            204,
+            204
+          ],
+          [
+            221,
+            221
+          ]
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          [
+            51,
+            52
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            146,
+            150
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            266,
+            266
+          ],
+          [
+            270,
+            271
+          ],
+          [
+            392,
+            392
+          ],
+          [
+            396,
+            396
+          ],
+          [
+            403,
+            404
+          ],
+          [
+            406,
+            407
+          ],
+          [
+            481,
+            483
+          ],
+          [
+            644,
+            644
+          ],
+          [
+            685,
+            685
+          ],
+          [
+            687,
+            687
+          ],
+          [
+            794,
+            795
+          ],
+          [
+            803,
+            803
+          ],
+          [
+            807,
+            807
+          ],
+          [
+            821,
+            821
+          ],
+          [
+            844,
+            844
+          ],
+          [
+            969,
+            970
+          ]
+        ],
+        "C4_both_corrupted_in_roi": [
+          [
+            53,
+            53
+          ],
+          [
+            172,
+            174
+          ],
+          [
+            484,
+            486
+          ],
+          [
+            488,
+            489
+          ],
+          [
+            557,
+            557
+          ],
+          [
+            559,
+            559
+          ],
+          [
+            639,
+            639
+          ],
+          [
+            645,
+            645
+          ],
+          [
+            686,
+            686
+          ],
+          [
+            806,
+            806
+          ],
+          [
+            946,
+            953
+          ],
+          [
+            956,
+            958
+          ],
+          [
+            960,
+            961
+          ],
+          [
+            971,
+            979
+          ]
+        ]
+      },
+      "indices": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          490,
+          492,
+          493,
+          494,
+          499,
+          500,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514,
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          523,
+          524,
+          525,
+          528,
+          534,
+          539,
+          540,
+          541,
+          542,
+          543,
+          544,
+          546,
+          547,
+          548,
+          549,
+          552,
+          553,
+          554,
+          555,
+          556,
+          661,
+          662,
+          663,
+          664,
+          669,
+          670,
+          673,
+          674,
+          675,
+          676,
+          677,
+          678,
+          679,
+          680,
+          681,
+          964
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          204,
+          221
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          51,
+          52,
+          143,
+          146,
+          147,
+          148,
+          149,
+          150,
+          164,
+          266,
+          270,
+          271,
+          392,
+          396,
+          403,
+          404,
+          406,
+          407,
+          481,
+          482,
+          483,
+          644,
+          685,
+          687,
+          794,
+          795,
+          803,
+          807,
+          821,
+          844,
+          969,
+          970
+        ],
+        "C4_both_corrupted_in_roi": [
+          53,
+          172,
+          173,
+          174,
+          484,
+          485,
+          486,
+          488,
+          489,
+          557,
+          559,
+          639,
+          645,
+          686,
+          806,
+          946,
+          947,
+          948,
+          949,
+          950,
+          951,
+          952,
+          953,
+          956,
+          957,
+          958,
+          960,
+          961,
+          971,
+          972,
+          973,
+          974,
+          975,
+          976,
+          977,
+          978,
+          979
+        ]
+      }
+    },
+    "pgsr_vs_d405_gt_15mm": {
+      "total_frames": 83,
+      "in_detector_roi_frames": 52,
+      "counts": {
+        "C1_seam_outside_detector_roi_border_or_fov": 31,
+        "C2_d405_outlier_gs_tracks_true_seam": 2,
+        "C3_gs_outlier_d405_tracks_true_seam": 18,
+        "C4_both_corrupted_in_roi": 32
+      },
+      "percentages_of_total": {
+        "C1_seam_outside_detector_roi_border_or_fov": 37.3,
+        "C2_d405_outlier_gs_tracks_true_seam": 2.4,
+        "C3_gs_outlier_d405_tracks_true_seam": 21.7,
+        "C4_both_corrupted_in_roi": 38.6
+      },
+      "gs_closer_to_oracle_in_roi": "10/52 (19.2%)",
+      "d405_closer_to_oracle_in_roi": "42/52 (80.8%)",
+      "ranges": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          [
+            175,
+            179
+          ],
+          [
+            492,
+            493
+          ],
+          [
+            499,
+            499
+          ],
+          [
+            512,
+            512
+          ],
+          [
+            514,
+            515
+          ],
+          [
+            518,
+            518
+          ],
+          [
+            540,
+            544
+          ],
+          [
+            549,
+            549
+          ],
+          [
+            553,
+            555
+          ],
+          [
+            663,
+            664
+          ],
+          [
+            669,
+            669
+          ],
+          [
+            673,
+            673
+          ],
+          [
+            675,
+            679
+          ],
+          [
+            681,
+            681
+          ]
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          [
+            204,
+            204
+          ],
+          [
+            221,
+            221
+          ]
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          [
+            143,
+            143
+          ],
+          [
+            146,
+            150
+          ],
+          [
+            266,
+            266
+          ],
+          [
+            270,
+            271
+          ],
+          [
+            396,
+            396
+          ],
+          [
+            403,
+            403
+          ],
+          [
+            481,
+            483
+          ],
+          [
+            687,
+            687
+          ],
+          [
+            844,
+            844
+          ],
+          [
+            969,
+            970
+          ]
+        ],
+        "C4_both_corrupted_in_roi": [
+          [
+            172,
+            174
+          ],
+          [
+            484,
+            486
+          ],
+          [
+            488,
+            489
+          ],
+          [
+            557,
+            557
+          ],
+          [
+            559,
+            559
+          ],
+          [
+            946,
+            953
+          ],
+          [
+            956,
+            958
+          ],
+          [
+            960,
+            961
+          ],
+          [
+            971,
+            979
+          ]
+        ]
+      },
+      "indices": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          175,
+          176,
+          177,
+          178,
+          179,
+          492,
+          493,
+          499,
+          512,
+          514,
+          515,
+          518,
+          540,
+          541,
+          542,
+          543,
+          544,
+          549,
+          553,
+          554,
+          555,
+          663,
+          664,
+          669,
+          673,
+          675,
+          676,
+          677,
+          678,
+          679,
+          681
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          204,
+          221
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          143,
+          146,
+          147,
+          148,
+          149,
+          150,
+          266,
+          270,
+          271,
+          396,
+          403,
+          481,
+          482,
+          483,
+          687,
+          844,
+          969,
+          970
+        ],
+        "C4_both_corrupted_in_roi": [
+          172,
+          173,
+          174,
+          484,
+          485,
+          486,
+          488,
+          489,
+          557,
+          559,
+          946,
+          947,
+          948,
+          949,
+          950,
+          951,
+          952,
+          953,
+          956,
+          957,
+          958,
+          960,
+          961,
+          971,
+          972,
+          973,
+          974,
+          975,
+          976,
+          977,
+          978,
+          979
+        ]
+      }
+    },
+    "2dgs_mcmc_vs_d405_gt_5mm": {
+      "total_frames": 162,
+      "in_detector_roi_frames": 86,
+      "counts": {
+        "C1_seam_outside_detector_roi_border_or_fov": 76,
+        "C2_d405_outlier_gs_tracks_true_seam": 22,
+        "C3_gs_outlier_d405_tracks_true_seam": 30,
+        "C4_both_corrupted_in_roi": 34
+      },
+      "percentages_of_total": {
+        "C1_seam_outside_detector_roi_border_or_fov": 46.9,
+        "C2_d405_outlier_gs_tracks_true_seam": 13.6,
+        "C3_gs_outlier_d405_tracks_true_seam": 18.5,
+        "C4_both_corrupted_in_roi": 21.0
+      },
+      "gs_closer_to_oracle_in_roi": "31/86 (36.0%)",
+      "d405_closer_to_oracle_in_roi": "55/86 (64.0%)",
+      "ranges": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          [
+            175,
+            180
+          ],
+          [
+            491,
+            500
+          ],
+          [
+            502,
+            504
+          ],
+          [
+            506,
+            506
+          ],
+          [
+            508,
+            508
+          ],
+          [
+            518,
+            519
+          ],
+          [
+            522,
+            542
+          ],
+          [
+            544,
+            546
+          ],
+          [
+            548,
+            555
+          ],
+          [
+            660,
+            660
+          ],
+          [
+            662,
+            679
+          ],
+          [
+            681,
+            681
+          ],
+          [
+            964,
+            964
+          ]
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          [
+            169,
+            171
+          ],
+          [
+            204,
+            204
+          ],
+          [
+            221,
+            221
+          ],
+          [
+            625,
+            625
+          ],
+          [
+            948,
+            953
+          ],
+          [
+            956,
+            958
+          ],
+          [
+            960,
+            961
+          ],
+          [
+            975,
+            979
+          ]
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          [
+            156,
+            156
+          ],
+          [
+            388,
+            393
+          ],
+          [
+            395,
+            397
+          ],
+          [
+            406,
+            416
+          ],
+          [
+            639,
+            639
+          ],
+          [
+            641,
+            644
+          ],
+          [
+            651,
+            651
+          ],
+          [
+            798,
+            799
+          ],
+          [
+            970,
+            970
+          ]
+        ],
+        "C4_both_corrupted_in_roi": [
+          [
+            157,
+            159
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            172,
+            174
+          ],
+          [
+            183,
+            189
+          ],
+          [
+            398,
+            398
+          ],
+          [
+            484,
+            486
+          ],
+          [
+            489,
+            489
+          ],
+          [
+            557,
+            559
+          ],
+          [
+            626,
+            627
+          ],
+          [
+            631,
+            631
+          ],
+          [
+            657,
+            659
+          ],
+          [
+            946,
+            947
+          ],
+          [
+            971,
+            974
+          ]
+        ]
+      },
+      "indices": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          497,
+          498,
+          499,
+          500,
+          502,
+          503,
+          504,
+          506,
+          508,
+          518,
+          519,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530,
+          531,
+          532,
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540,
+          541,
+          542,
+          544,
+          545,
+          546,
+          548,
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          660,
+          662,
+          663,
+          664,
+          665,
+          666,
+          667,
+          668,
+          669,
+          670,
+          671,
+          672,
+          673,
+          674,
+          675,
+          676,
+          677,
+          678,
+          679,
+          681,
+          964
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          169,
+          170,
+          171,
+          204,
+          221,
+          625,
+          948,
+          949,
+          950,
+          951,
+          952,
+          953,
+          956,
+          957,
+          958,
+          960,
+          961,
+          975,
+          976,
+          977,
+          978,
+          979
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          156,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          395,
+          396,
+          397,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          639,
+          641,
+          642,
+          643,
+          644,
+          651,
+          798,
+          799,
+          970
+        ],
+        "C4_both_corrupted_in_roi": [
+          157,
+          158,
+          159,
+          161,
+          172,
+          173,
+          174,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          398,
+          484,
+          485,
+          486,
+          489,
+          557,
+          558,
+          559,
+          626,
+          627,
+          631,
+          657,
+          658,
+          659,
+          946,
+          947,
+          971,
+          972,
+          973,
+          974
+        ]
+      }
+    },
+    "2dgs_mcmc_vs_d405_gt_15mm": {
+      "total_frames": 93,
+      "in_detector_roi_frames": 53,
+      "counts": {
+        "C1_seam_outside_detector_roi_border_or_fov": 40,
+        "C2_d405_outlier_gs_tracks_true_seam": 10,
+        "C3_gs_outlier_d405_tracks_true_seam": 25,
+        "C4_both_corrupted_in_roi": 18
+      },
+      "percentages_of_total": {
+        "C1_seam_outside_detector_roi_border_or_fov": 43.0,
+        "C2_d405_outlier_gs_tracks_true_seam": 10.8,
+        "C3_gs_outlier_d405_tracks_true_seam": 26.9,
+        "C4_both_corrupted_in_roi": 19.4
+      },
+      "gs_closer_to_oracle_in_roi": "14/53 (26.4%)",
+      "d405_closer_to_oracle_in_roi": "39/53 (73.6%)",
+      "ranges": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          [
+            175,
+            179
+          ],
+          [
+            491,
+            498
+          ],
+          [
+            540,
+            540
+          ],
+          [
+            542,
+            542
+          ],
+          [
+            545,
+            546
+          ],
+          [
+            549,
+            549
+          ],
+          [
+            552,
+            553
+          ],
+          [
+            555,
+            555
+          ],
+          [
+            660,
+            660
+          ],
+          [
+            662,
+            663
+          ],
+          [
+            665,
+            668
+          ],
+          [
+            670,
+            679
+          ],
+          [
+            681,
+            681
+          ],
+          [
+            964,
+            964
+          ]
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          [
+            169,
+            169
+          ],
+          [
+            204,
+            204
+          ],
+          [
+            221,
+            221
+          ],
+          [
+            948,
+            948
+          ],
+          [
+            950,
+            950
+          ],
+          [
+            975,
+            979
+          ]
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          [
+            156,
+            156
+          ],
+          [
+            388,
+            391
+          ],
+          [
+            406,
+            416
+          ],
+          [
+            639,
+            639
+          ],
+          [
+            641,
+            644
+          ],
+          [
+            651,
+            651
+          ],
+          [
+            798,
+            799
+          ],
+          [
+            970,
+            970
+          ]
+        ],
+        "C4_both_corrupted_in_roi": [
+          [
+            172,
+            174
+          ],
+          [
+            484,
+            485
+          ],
+          [
+            489,
+            489
+          ],
+          [
+            557,
+            558
+          ],
+          [
+            626,
+            627
+          ],
+          [
+            631,
+            631
+          ],
+          [
+            657,
+            659
+          ],
+          [
+            971,
+            974
+          ]
+        ]
+      },
+      "indices": {
+        "C1_seam_outside_detector_roi_border_or_fov": [
+          175,
+          176,
+          177,
+          178,
+          179,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          497,
+          498,
+          540,
+          542,
+          545,
+          546,
+          549,
+          552,
+          553,
+          555,
+          660,
+          662,
+          663,
+          665,
+          666,
+          667,
+          668,
+          670,
+          671,
+          672,
+          673,
+          674,
+          675,
+          676,
+          677,
+          678,
+          679,
+          681,
+          964
+        ],
+        "C2_d405_outlier_gs_tracks_true_seam": [
+          169,
+          204,
+          221,
+          948,
+          950,
+          975,
+          976,
+          977,
+          978,
+          979
+        ],
+        "C3_gs_outlier_d405_tracks_true_seam": [
+          156,
+          388,
+          389,
+          390,
+          391,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          639,
+          641,
+          642,
+          643,
+          644,
+          651,
+          798,
+          799,
+          970
+        ],
+        "C4_both_corrupted_in_roi": [
+          172,
+          173,
+          174,
+          484,
+          485,
+          489,
+          557,
+          558,
+          626,
+          627,
+          631,
+          657,
+          658,
+          659,
+          971,
+          972,
+          973,
+          974
+        ]
+      }
+    }
+  },
+  "overall_true_seam_accuracy_vs_3d_oracle": {
+    "gt_d405": {
+      "true_seam_in_all_fov_1014": "811/1014 (80.0%)",
+      "true_seam_in_roi46_918": "811/916 (88.5%)",
+      "failed_or_outlier_in_roi46_count": 105,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          163,
+          163
+        ],
+        [
+          165,
+          174
+        ],
+        [
+          181,
+          182
+        ],
+        [
+          190,
+          190
+        ],
+        [
+          204,
+          223
+        ],
+        [
+          484,
+          489
+        ],
+        [
+          557,
+          559
+        ],
+        [
+          625,
+          636
+        ],
+        [
+          652,
+          659
+        ],
+        [
+          682,
+          682
+        ],
+        [
+          932,
+          961
+        ],
+        [
+          967,
+          968
+        ],
+        [
+          971,
+          979
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.52,
+      "err_vs_oracle_in_roi46_p95_mm": 6.6
+    },
+    "pgsr_ray_plane_v0": {
+      "true_seam_in_all_fov_1014": "795/1014 (78.4%)",
+      "true_seam_in_roi46_918": "795/916 (86.8%)",
+      "failed_or_outlier_in_roi46_count": 121,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          51,
+          52
+        ],
+        [
+          143,
+          143
+        ],
+        [
+          146,
+          150
+        ],
+        [
+          161,
+          174
+        ],
+        [
+          182,
+          191
+        ],
+        [
+          241,
+          243
+        ],
+        [
+          266,
+          267
+        ],
+        [
+          270,
+          271
+        ],
+        [
+          392,
+          392
+        ],
+        [
+          396,
+          396
+        ],
+        [
+          399,
+          399
+        ],
+        [
+          401,
+          407
+        ],
+        [
+          466,
+          466
+        ],
+        [
+          481,
+          489
+        ],
+        [
+          557,
+          559
+        ],
+        [
+          626,
+          629
+        ],
+        [
+          631,
+          634
+        ],
+        [
+          644,
+          644
+        ],
+        [
+          651,
+          651
+        ],
+        [
+          655,
+          655
+        ],
+        [
+          657,
+          659
+        ],
+        [
+          682,
+          682
+        ],
+        [
+          684,
+          685
+        ],
+        [
+          687,
+          687
+        ],
+        [
+          794,
+          795
+        ],
+        [
+          803,
+          803
+        ],
+        [
+          807,
+          808
+        ],
+        [
+          810,
+          810
+        ],
+        [
+          815,
+          815
+        ],
+        [
+          821,
+          821
+        ],
+        [
+          844,
+          844
+        ],
+        [
+          943,
+          961
+        ],
+        [
+          967,
+          979
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.5,
+      "err_vs_oracle_in_roi46_p95_mm": 37.36
+    },
+    "2dgs_mcmc_ed_v0": {
+      "true_seam_in_all_fov_1014": "835/1014 (82.3%)",
+      "true_seam_in_roi46_918": "834/916 (91.0%)",
+      "failed_or_outlier_in_roi46_count": 82,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          156,
+          156
+        ],
+        [
+          172,
+          174
+        ],
+        [
+          270,
+          271
+        ],
+        [
+          388,
+          393
+        ],
+        [
+          395,
+          397
+        ],
+        [
+          406,
+          416
+        ],
+        [
+          484,
+          489
+        ],
+        [
+          557,
+          559
+        ],
+        [
+          626,
+          659
+        ],
+        [
+          798,
+          799
+        ],
+        [
+          942,
+          947
+        ],
+        [
+          970,
+          974
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.77,
+      "err_vs_oracle_in_roi46_p95_mm": 23.57
+    },
+    "pgsr_ray_plane_v4_improved": {
+      "true_seam_in_all_fov_1014": "830/1014 (81.9%)",
+      "true_seam_in_roi46_918": "763/916 (83.3%)",
+      "failed_or_outlier_in_roi46_count": 153,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          145,
+          146
+        ],
+        [
+          157,
+          174
+        ],
+        [
+          181,
+          189
+        ],
+        [
+          191,
+          191
+        ],
+        [
+          241,
+          243
+        ],
+        [
+          270,
+          270
+        ],
+        [
+          383,
+          390
+        ],
+        [
+          392,
+          410
+        ],
+        [
+          557,
+          557
+        ],
+        [
+          626,
+          638
+        ],
+        [
+          640,
+          641
+        ],
+        [
+          659,
+          659
+        ],
+        [
+          682,
+          687
+        ],
+        [
+          794,
+          800
+        ],
+        [
+          802,
+          825
+        ],
+        [
+          827,
+          828
+        ],
+        [
+          843,
+          845
+        ],
+        [
+          942,
+          961
+        ],
+        [
+          967,
+          979
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.38,
+      "err_vs_oracle_in_roi46_p95_mm": 3.44
+    },
+    "2dgs_mcmc_ed_v4_improved": {
+      "true_seam_in_all_fov_1014": "945/1014 (93.2%)",
+      "true_seam_in_roi46_918": "852/916 (93.0%)",
+      "failed_or_outlier_in_roi46_count": 64,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          172,
+          174
+        ],
+        [
+          181,
+          181
+        ],
+        [
+          389,
+          389
+        ],
+        [
+          391,
+          392
+        ],
+        [
+          397,
+          397
+        ],
+        [
+          405,
+          414
+        ],
+        [
+          626,
+          659
+        ],
+        [
+          942,
+          948
+        ],
+        [
+          970,
+          974
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.71,
+      "err_vs_oracle_in_roi46_p95_mm": 2.89
+    },
+    "gt_d405_v4_improved": {
+      "true_seam_in_all_fov_1014": "884/1014 (87.2%)",
+      "true_seam_in_roi46_918": "818/916 (89.3%)",
+      "failed_or_outlier_in_roi46_count": 98,
+      "failed_or_outlier_in_roi46_ranges": [
+        [
+          160,
+          174
+        ],
+        [
+          181,
+          189
+        ],
+        [
+          205,
+          222
+        ],
+        [
+          626,
+          636
+        ],
+        [
+          656,
+          659
+        ],
+        [
+          682,
+          686
+        ],
+        [
+          938,
+          938
+        ],
+        [
+          940,
+          961
+        ],
+        [
+          967,
+          979
+        ]
+      ],
+      "err_vs_oracle_in_roi46_med_mm": 0.47,
+      "err_vs_oracle_in_roi46_p95_mm": 6.49
+    }
+  },
+  "genuine_gs_degradation_after_detector_fix_in_roi20": {
+    "pgsr_failed_count": 118,
+    "pgsr_failed_ranges": [
+      [
+        145,
+        145
+      ],
+      [
+        157,
+        177
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        182,
+        189
+      ],
+      [
+        191,
+        191
+      ],
+      [
+        241,
+        243
+      ],
+      [
+        384,
+        388
+      ],
+      [
+        396,
+        396
+      ],
+      [
+        398,
+        398
+      ],
+      [
+        403,
+        405
+      ],
+      [
+        407,
+        407
+      ],
+      [
+        410,
+        410
+      ],
+      [
+        626,
+        638
+      ],
+      [
+        640,
+        641
+      ],
+      [
+        659,
+        661
+      ],
+      [
+        680,
+        682
+      ],
+      [
+        685,
+        687
+      ],
+      [
+        794,
+        795
+      ],
+      [
+        798,
+        798
+      ],
+      [
+        803,
+        803
+      ],
+      [
+        805,
+        807
+      ],
+      [
+        821,
+        822
+      ],
+      [
+        824,
+        824
+      ],
+      [
+        844,
+        845
+      ],
+      [
+        942,
+        962
+      ],
+      [
+        966,
+        979
+      ]
+    ],
+    "pgsr_failed_indices": [
+      145,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      180,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      191,
+      241,
+      242,
+      243,
+      384,
+      385,
+      386,
+      387,
+      388,
+      396,
+      398,
+      403,
+      404,
+      405,
+      407,
+      410,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      640,
+      641,
+      659,
+      660,
+      661,
+      680,
+      681,
+      682,
+      685,
+      686,
+      687,
+      794,
+      795,
+      798,
+      803,
+      805,
+      806,
+      807,
+      821,
+      822,
+      824,
+      844,
+      845,
+      942,
+      943,
+      944,
+      945,
+      946,
+      947,
+      948,
+      949,
+      950,
+      951,
+      952,
+      953,
+      954,
+      955,
+      956,
+      957,
+      958,
+      959,
+      960,
+      961,
+      962,
+      966,
+      967,
+      968,
+      969,
+      970,
+      971,
+      972,
+      973,
+      974,
+      975,
+      976,
+      977,
+      978,
+      979
+    ],
+    "2dgs_mcmc_failed_count": 54,
+    "2dgs_mcmc_failed_ranges": [
+      [
+        389,
+        389
+      ],
+      [
+        392,
+        392
+      ],
+      [
+        397,
+        397
+      ],
+      [
+        406,
+        412
+      ],
+      [
+        626,
+        661
+      ],
+      [
+        943,
+        947
+      ],
+      [
+        970,
+        971
+      ],
+      [
+        974,
+        974
+      ]
+    ],
+    "2dgs_mcmc_failed_indices": [
+      389,
+      392,
+      397,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637,
+      638,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      943,
+      944,
+      945,
+      946,
+      947,
+      970,
+      971,
+      974
+    ]
+  },
+  "detector_ablation_table": {
+    "orig_json_baseline": {
+      "gt_d405": {
+        "detected_all_1016": "966/1016 (95.1%)",
+        "n_detected": 966,
+        "true_seam_in_fov_1014": "811/1014 (80.0%)",
+        "n_true_seam_in_fov": 811,
+        "true_seam_in_roi20": "811/993 (81.7%)",
+        "false_jump_in_fov": 154,
+        "false_hallucination_out_roi": "21/23",
+        "err_vs_oracle_med_mm": 0.61,
+        "err_vs_oracle_p95_mm": 85.79,
+        "err_vs_raw_d405_med_mm": 0.0,
+        "err_vs_raw_d405_p95_mm": 0.0,
+        "err_vs_clean_d405_med_mm": 0.0,
+        "err_vs_clean_d405_p95_mm": 0.0
+      },
+      "pgsr_ray_plane": {
+        "detected_all_1016": "983/1016 (96.8%)",
+        "n_detected": 983,
+        "true_seam_in_fov_1014": "795/1014 (78.4%)",
+        "n_true_seam_in_fov": 795,
+        "true_seam_in_roi20": "795/993 (80.1%)",
+        "false_jump_in_fov": 186,
+        "false_hallucination_out_roi": "22/23",
+        "err_vs_oracle_med_mm": 0.62,
+        "err_vs_oracle_p95_mm": 92.88,
+        "err_vs_raw_d405_med_mm": 0.45,
+        "err_vs_raw_d405_p95_mm": 40.95,
+        "err_vs_clean_d405_med_mm": 0.34,
+        "err_vs_clean_d405_p95_mm": 4.02
+      },
+      "2dgs_mcmc_ed": {
+        "detected_all_1016": "996/1016 (98.0%)",
+        "n_detected": 996,
+        "true_seam_in_fov_1014": "835/1014 (82.3%)",
+        "n_true_seam_in_fov": 835,
+        "true_seam_in_roi20": "835/993 (84.1%)",
+        "false_jump_in_fov": 159,
+        "false_hallucination_out_roi": "23/23",
+        "err_vs_oracle_med_mm": 0.87,
+        "err_vs_oracle_p95_mm": 84.87,
+        "err_vs_raw_d405_med_mm": 0.64,
+        "err_vs_raw_d405_p95_mm": 40.49,
+        "err_vs_clean_d405_med_mm": 0.55,
+        "err_vs_clean_d405_p95_mm": 5.81
+      },
+      "2dgs_mcmc_median": {
+        "detected_all_1016": "1009/1016 (99.3%)",
+        "n_detected": 1009,
+        "true_seam_in_fov_1014": "696/1014 (68.6%)",
+        "n_true_seam_in_fov": 696,
+        "true_seam_in_roi20": "696/993 (70.1%)",
+        "false_jump_in_fov": 311,
+        "false_hallucination_out_roi": "23/23",
+        "err_vs_oracle_med_mm": 2.07,
+        "err_vs_oracle_p95_mm": 79.37,
+        "err_vs_raw_d405_med_mm": 1.77,
+        "err_vs_raw_d405_p95_mm": 44.89,
+        "err_vs_clean_d405_med_mm": 1.28,
+        "err_vs_clean_d405_p95_mm": 40.23
+      }
+    },
+    "ablations": {
+      "V0_paper_baseline": {
+        "pgsr": {
+          "detected_all_1016": "984/1016 (96.9%)",
+          "n_detected": 984,
+          "true_seam_in_fov_1014": "791/1014 (78.0%)",
+          "n_true_seam_in_fov": 791,
+          "true_seam_in_roi20": "791/993 (79.7%)",
+          "false_jump_in_fov": 191,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.64,
+          "err_vs_oracle_p95_mm": 93.6,
+          "err_vs_raw_d405_med_mm": 0.47,
+          "err_vs_raw_d405_p95_mm": 39.65,
+          "err_vs_clean_d405_med_mm": 0.35,
+          "err_vs_clean_d405_p95_mm": 4.9
+        },
+        "d405": {
+          "detected_all_1016": "966/1016 (95.1%)",
+          "n_detected": 966,
+          "true_seam_in_fov_1014": "811/1014 (80.0%)",
+          "n_true_seam_in_fov": 811,
+          "true_seam_in_roi20": "811/993 (81.7%)",
+          "false_jump_in_fov": 154,
+          "false_hallucination_out_roi": "21/23",
+          "err_vs_oracle_med_mm": 0.61,
+          "err_vs_oracle_p95_mm": 85.79,
+          "err_vs_raw_d405_med_mm": 0.0,
+          "err_vs_raw_d405_p95_mm": 0.0,
+          "err_vs_clean_d405_med_mm": 0.0,
+          "err_vs_clean_d405_p95_mm": 0.0
+        },
+        "2dgs_mcmc": {
+          "detected_all_1016": "995/1016 (97.9%)",
+          "n_detected": 995,
+          "true_seam_in_fov_1014": "841/1014 (82.9%)",
+          "n_true_seam_in_fov": 841,
+          "true_seam_in_roi20": "841/993 (84.7%)",
+          "false_jump_in_fov": 152,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.91,
+          "err_vs_oracle_p95_mm": 77.97,
+          "err_vs_raw_d405_med_mm": 0.66,
+          "err_vs_raw_d405_p95_mm": 40.11,
+          "err_vs_clean_d405_med_mm": 0.54,
+          "err_vs_clean_d405_p95_mm": 4.72
+        }
+      },
+      "V1_zmin_060": {
+        "pgsr": {
+          "detected_all_1016": "1002/1016 (98.6%)",
+          "n_detected": 1002,
+          "true_seam_in_fov_1014": "778/1014 (76.7%)",
+          "n_true_seam_in_fov": 778,
+          "true_seam_in_roi20": "778/993 (78.3%)",
+          "false_jump_in_fov": 222,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.5,
+          "err_vs_oracle_p95_mm": 95.23,
+          "err_vs_raw_d405_med_mm": 0.72,
+          "err_vs_raw_d405_p95_mm": 47.34,
+          "err_vs_clean_d405_med_mm": 0.55,
+          "err_vs_clean_d405_p95_mm": 10.95
+        },
+        "d405": {
+          "detected_all_1016": "976/1016 (96.1%)",
+          "n_detected": 976,
+          "true_seam_in_fov_1014": "816/1014 (80.5%)",
+          "n_true_seam_in_fov": 816,
+          "true_seam_in_roi20": "816/993 (82.2%)",
+          "false_jump_in_fov": 158,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.45,
+          "err_vs_oracle_p95_mm": 87.78,
+          "err_vs_raw_d405_med_mm": 0.34,
+          "err_vs_raw_d405_p95_mm": 4.44,
+          "err_vs_clean_d405_med_mm": 0.28,
+          "err_vs_clean_d405_p95_mm": 1.31
+        },
+        "2dgs_mcmc": {
+          "detected_all_1016": "1016/1016 (100.0%)",
+          "n_detected": 1016,
+          "true_seam_in_fov_1014": "844/1014 (83.2%)",
+          "n_true_seam_in_fov": 844,
+          "true_seam_in_roi20": "844/993 (85.0%)",
+          "false_jump_in_fov": 170,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.76,
+          "err_vs_oracle_p95_mm": 79.7,
+          "err_vs_raw_d405_med_mm": 0.71,
+          "err_vs_raw_d405_p95_mm": 34.5,
+          "err_vs_clean_d405_med_mm": 0.59,
+          "err_vs_clean_d405_p95_mm": 7.16
+        }
+      },
+      "V2_zmin060_edge20": {
+        "pgsr": {
+          "detected_all_1016": "993/1016 (97.7%)",
+          "n_detected": 993,
+          "true_seam_in_fov_1014": "846/1014 (83.4%)",
+          "n_true_seam_in_fov": 846,
+          "true_seam_in_roi20": "844/993 (85.0%)",
+          "false_jump_in_fov": 145,
+          "false_hallucination_out_roi": "21/23",
+          "err_vs_oracle_med_mm": 0.57,
+          "err_vs_oracle_p95_mm": 48.17,
+          "err_vs_raw_d405_med_mm": 0.86,
+          "err_vs_raw_d405_p95_mm": 85.65,
+          "err_vs_clean_d405_med_mm": 0.66,
+          "err_vs_clean_d405_p95_mm": 14.86
+        },
+        "d405": {
+          "detected_all_1016": "983/1016 (96.8%)",
+          "n_detected": 983,
+          "true_seam_in_fov_1014": "897/1014 (88.5%)",
+          "n_true_seam_in_fov": 897,
+          "true_seam_in_roi20": "897/993 (90.3%)",
+          "false_jump_in_fov": 84,
+          "false_hallucination_out_roi": "22/23",
+          "err_vs_oracle_med_mm": 0.48,
+          "err_vs_oracle_p95_mm": 17.93,
+          "err_vs_raw_d405_med_mm": 0.45,
+          "err_vs_raw_d405_p95_mm": 85.39,
+          "err_vs_clean_d405_med_mm": 0.36,
+          "err_vs_clean_d405_p95_mm": 1.72
+        },
+        "2dgs_mcmc": {
+          "detected_all_1016": "996/1016 (98.0%)",
+          "n_detected": 996,
+          "true_seam_in_fov_1014": "956/1014 (94.3%)",
+          "n_true_seam_in_fov": 956,
+          "true_seam_in_roi20": "937/993 (94.4%)",
+          "false_jump_in_fov": 38,
+          "false_hallucination_out_roi": "3/23",
+          "err_vs_oracle_med_mm": 0.77,
+          "err_vs_oracle_p95_mm": 3.59,
+          "err_vs_raw_d405_med_mm": 0.85,
+          "err_vs_raw_d405_p95_mm": 85.24,
+          "err_vs_clean_d405_med_mm": 0.69,
+          "err_vs_clean_d405_p95_mm": 4.1
+        }
+      },
+      "V3_zmin060_edge20_trim": {
+        "pgsr": {
+          "detected_all_1016": "1015/1016 (99.9%)",
+          "n_detected": 1015,
+          "true_seam_in_fov_1014": "875/1014 (86.3%)",
+          "n_true_seam_in_fov": 875,
+          "true_seam_in_roi20": "875/993 (88.1%)",
+          "false_jump_in_fov": 138,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.53,
+          "err_vs_oracle_p95_mm": 53.98,
+          "err_vs_raw_d405_med_mm": 0.75,
+          "err_vs_raw_d405_p95_mm": 83.71,
+          "err_vs_clean_d405_med_mm": 0.57,
+          "err_vs_clean_d405_p95_mm": 6.16
+        },
+        "d405": {
+          "detected_all_1016": "1016/1016 (100.0%)",
+          "n_detected": 1016,
+          "true_seam_in_fov_1014": "885/1014 (87.3%)",
+          "n_true_seam_in_fov": 885,
+          "true_seam_in_roi20": "885/993 (89.1%)",
+          "false_jump_in_fov": 129,
+          "false_hallucination_out_roi": "23/23",
+          "err_vs_oracle_med_mm": 0.57,
+          "err_vs_oracle_p95_mm": 73.39,
+          "err_vs_raw_d405_med_mm": 0.51,
+          "err_vs_raw_d405_p95_mm": 83.86,
+          "err_vs_clean_d405_med_mm": 0.4,
+          "err_vs_clean_d405_p95_mm": 2.53
+        },
+        "2dgs_mcmc": {
+          "detected_all_1016": "1016/1016 (100.0%)",
+          "n_detected": 1016,
+          "true_seam_in_fov_1014": "958/1014 (94.5%)",
+          "n_true_seam_in_fov": 958,
+          "true_seam_in_roi20": "939/993 (94.6%)",
+          "false_jump_in_fov": 56,
+          "false_hallucination_out_roi": "3/23",
+          "err_vs_oracle_med_mm": 0.81,
+          "err_vs_oracle_p95_mm": 23.42,
+          "err_vs_raw_d405_med_mm": 0.88,
+          "err_vs_raw_d405_p95_mm": 83.75,
+          "err_vs_clean_d405_med_mm": 0.71,
+          "err_vs_clean_d405_p95_mm": 4.36
+        }
+      },
+      "V4_zmin060_edge20_gate20": {
+        "pgsr": {
+          "detected_all_1016": "867/1016 (85.3%)",
+          "n_detected": 867,
+          "true_seam_in_fov_1014": "830/1014 (81.9%)",
+          "n_true_seam_in_fov": 830,
+          "true_seam_in_roi20": "830/993 (83.6%)",
+          "false_jump_in_fov": 37,
+          "false_hallucination_out_roi": "1/23",
+          "err_vs_oracle_med_mm": 0.42,
+          "err_vs_oracle_p95_mm": 4.09,
+          "err_vs_raw_d405_med_mm": 0.62,
+          "err_vs_raw_d405_p95_mm": 84.88,
+          "err_vs_clean_d405_med_mm": 0.51,
+          "err_vs_clean_d405_p95_mm": 2.78
+        },
+        "d405": {
+          "detected_all_1016": "957/1016 (94.2%)",
+          "n_detected": 957,
+          "true_seam_in_fov_1014": "884/1014 (87.2%)",
+          "n_true_seam_in_fov": 884,
+          "true_seam_in_roi20": "884/993 (89.0%)",
+          "false_jump_in_fov": 71,
+          "false_hallucination_out_roi": "10/23",
+          "err_vs_oracle_med_mm": 0.51,
+          "err_vs_oracle_p95_mm": 7.33,
+          "err_vs_raw_d405_med_mm": 0.48,
+          "err_vs_raw_d405_p95_mm": 83.9,
+          "err_vs_clean_d405_med_mm": 0.39,
+          "err_vs_clean_d405_p95_mm": 2.5
+        },
+        "2dgs_mcmc": {
+          "detected_all_1016": "962/1016 (94.7%)",
+          "n_detected": 962,
+          "true_seam_in_fov_1014": "945/1014 (93.2%)",
+          "n_true_seam_in_fov": 945,
+          "true_seam_in_roi20": "926/993 (93.3%)",
+          "false_jump_in_fov": 15,
+          "false_hallucination_out_roi": "1/23",
+          "err_vs_oracle_med_mm": 0.75,
+          "err_vs_oracle_p95_mm": 2.82,
+          "err_vs_raw_d405_med_mm": 0.83,
+          "err_vs_raw_d405_p95_mm": 85.67,
+          "err_vs_clean_d405_med_mm": 0.69,
+          "err_vs_clean_d405_p95_mm": 3.39
+        }
+      }
+    }
+  }
+}

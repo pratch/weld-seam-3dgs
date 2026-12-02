@@ -1,0 +1,144 @@
+{
+  "description": "T_body_cam from LiDAR-anchored visual BA with forward/return loop closures (OpenCV camera -> FAST-LIO2 body/IMU)",
+  "R_body_cam": [
+    [
+      -0.034322023005553495,
+      -0.9993431371009729,
+      -0.011631554753872815
+    ],
+    [
+      -0.9993461985095786,
+      0.03418512494525017,
+      0.011770843509770009
+    ],
+    [
+      -0.011365485526809526,
+      0.01202794918777591,
+      -0.9998630677133126
+    ]
+  ],
+  "t_body_cam_m": [
+    0.05135862303524632,
+    -0.012502842750248613,
+    -0.014480656531275777
+  ],
+  "q_body_cam_xyzw": [
+    -0.6948661597319494,
+    0.7190914781278034,
+    0.008273910003601859,
+    -9.250187046994904e-05
+  ],
+  "camera_axes_in_body": {
+    "x_cam": [
+      -0.0343,
+      -0.9993,
+      -0.0114
+    ],
+    "y_cam": [
+      -0.9993,
+      0.0342,
+      0.012
+    ],
+    "z_cam": [
+      -0.0116,
+      0.0118,
+      -0.9999
+    ]
+  },
+  "correction_from_nominal_deg": 2.180080948335165,
+  "time_offset_s": -0.08152923766901835,
+  "time_offset_note": "LIO time = retimed exposure tau (frame_times_cir1.npz) + time_offset_s",
+  "d405_depth_scale": 0.9724560285545274,
+  "settings": {
+    "seq": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/matches_cir1_long_zj.npz",
+    "cross": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/matches_crosspass_cir1.npz",
+    "frame_times": "/ist-nas/users/pratchp/projects/robotics/experiments/20261125_handeye_extrinsic_calib/frame_times_cir1.npz",
+    "odom": "/ist-nas/users/pratchp/projects/robotics/preprocess/output/odometry/cir1/odometry.csv",
+    "init_poses": "fused_poses_lc_s1_cir1.npz",
+    "init_extrinsic": "extrinsic_lc_s1_cir1.json",
+    "out": "fused_poses_final_cir1.npz",
+    "out_extrinsic": "extrinsic_final_cir1.json",
+    "per_pair": 25,
+    "per_pair_cross": 60,
+    "smooth": 9,
+    "sigma_t_mm": 3.0,
+    "sigma_r_deg": 0.15,
+    "sigma_z_mm": 0.5,
+    "sigma_logscale": 0.05,
+    "max_nfev": 80,
+    "refine": true
+  },
+  "report": {
+    "seq_inliers": {
+      "median": 0.7376164852562637,
+      "p90": 1.8386688689408888,
+      "frac_lt_1px": 0.6452456717544901,
+      "frac_lt_2px": 0.9254624885389138,
+      "frac_lt_5px": 1.0
+    },
+    "loopclosure_train": {
+      "median": 1.044433739734064,
+      "p90": 2.8033998130724047,
+      "frac_lt_1px": 0.4758377425044092,
+      "frac_lt_2px": 0.810405643738977,
+      "frac_lt_5px": 0.9340388007054674
+    },
+    "inlier_fraction": 0.8580717755634176,
+    "heldout_crosspass": {
+      "identity_headerstamps (original pipeline)": {
+        "median": 63.5970809875934,
+        "p90": 151.51075219580397,
+        "frac_lt_1px": 0.0004949514947535142,
+        "frac_lt_2px": 0.0015838447832112453,
+        "frac_lt_5px": 0.00980003959611958
+      },
+      "prev_agent_Rz_headerstamps": {
+        "median": 71.84837986612442,
+        "p90": 198.27299617932454,
+        "frac_lt_1px": 9.899029895070283e-05,
+        "frac_lt_2px": 0.000593941793704217,
+        "frac_lt_5px": 0.001088893288457731
+      },
+      "nominal_concave_headerstamps": {
+        "median": 44.83308874821701,
+        "p90": 72.3366083483661,
+        "frac_lt_1px": 0.0,
+        "frac_lt_2px": 0.0,
+        "frac_lt_5px": 0.0
+      },
+      "calibX_v1_retimed_rawLIO": {
+        "median": 27.844769932687626,
+        "p90": 50.853069035747346,
+        "frac_lt_1px": 0.0003959611958028113,
+        "frac_lt_2px": 0.0018808156800633538,
+        "frac_lt_5px": 0.014848544842605425
+      },
+      "calibX_lc_retimed_rawLIO": {
+        "median": 21.002584394865522,
+        "p90": 36.97633069815387,
+        "frac_lt_1px": 0.0008909126905563254,
+        "frac_lt_2px": 0.004850524648584439,
+        "frac_lt_5px": 0.04216986735299941
+      },
+      "fused_v1": {
+        "median": 2.3942154714732284,
+        "p90": 5.802390091888378,
+        "frac_lt_1px": 0.15125717679667391,
+        "frac_lt_2px": 0.40981983765590974,
+        "frac_lt_5px": 0.8684418926945159
+      },
+      "fused_lc": {
+        "median": 1.0211222990184674,
+        "p90": 2.735697384043273,
+        "frac_lt_1px": 0.4891110671154227,
+        "frac_lt_2px": 0.8165709760443477,
+        "frac_lt_5px": 0.9411007721243319
+      }
+    },
+    "fused_vs_LIO_dev_mm": {
+      "median": 2.954511954508706,
+      "p95": 31.20358586994027,
+      "max": 105.50769278974265
+    }
+  }
+}

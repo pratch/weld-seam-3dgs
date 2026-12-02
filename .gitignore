@@ -8,13 +8,28 @@ data/
 preprocess/output/
 
 # ── Experiment outputs: keep README / scripts / configs, drop generated artefacts ──
-experiments/*/results_*/
-experiments/*/sparse/
-experiments/*/images
-experiments/*/comparisons/
-experiments/*/logs/
+experiments/**/results/
+experiments/**/results_*/
+experiments/**/output/
+experiments/**/outputs/
+experiments/**/data_*
+experiments/**/sparse/
+experiments/**/images
+experiments/**/comparisons/
+experiments/**/logs/
+experiments/**/viewer_export/
+experiments/**/videos/
+experiments/**/test_pgsr_init/
+experiments/**/third_party/
+experiments/**/*.png
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.pdf
 
-# ── Large binary formats ──
+# ── External third-party clones ──
+third_party/
+
+# ── Large binary, array & log formats ──
 *.pt
 *.pth
 *.ckpt
@@ -27,6 +42,12 @@ experiments/*/logs/
 *.mcap
 *.mp4
 *.mov
+*.gif
+*.npy
+*.npz
+*.bin
+*.log
+*.bak
 
 # ── Visualizer symlinks into data / experiment outputs (regenerate locally) ──
 **/gt_images
@@ -45,3 +66,13 @@ node_modules/
 .vscode/
 .idea/
 .DS_Store
+
+# ── Generated viewer assets / LaTeX build artefacts ──
+visualizer/cir1
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.out
+report/*.synctex.gz
