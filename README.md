@@ -20,7 +20,7 @@ ROS 2 bag ──► RGB-D + undistortion + robot mask ──┐
 | Path | Contents |
 | :--- | :--- |
 | `data/` | 12 raw ROS 2 bags (`hero_map_bags/`), videos, download links. **Not in git** (~31 GB). |
-| `doc/` | Onboarding guide, 3DGS proposal, IROS 2026 paper, seam-tracking reference code. |
+| `doc/` | Organized into `method/` (current calibration & BA docs), `iros_paper/` (original IROS 2026 paper + 1D seam detector code), and `bootstrap/` (initial onboarding & early proposal). See [`doc/README.md`](doc/README.md). |
 | `preprocess/` | FAST-LIO2 config (`mid360_hero.yaml`), Apptainer/Docker recipes, fast frame extraction, bag surveys, and pose/PLY export scripts. `output/` and `fast_lio2.sif` not in git. |
 | `experiments/<YYYYMMDD>_<name>/` | One folder per experiment: `README.md` (objective, commands, metrics, takeaways) + scripts/configs. Checkpoints, renders, arrays, and logs not in git. |
 | `report/` | Paper figures & generation scripts (`figures/`), presentation slides/scripts (`presentation/`), and reference IROS paper sections (`iros/`). Manuscript `.tex` is maintained on Overleaf. |
