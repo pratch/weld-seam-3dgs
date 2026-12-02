@@ -3,9 +3,12 @@
 The `doc/` folder is organized into three sections:
 
 ## 1. Current Method (`doc/method/`)
-Up-to-date technical documentation for our active 3DGS / 2DGS / PGSR weld-seam reconstruction pipeline.
+Up-to-date technical documentation for every stage of our active 3DGS / 2DGS / PGSR weld-seam reconstruction pipeline:
 
-* [`POSE_CALIBRATION_AND_VISUAL_BA.md`](method/POSE_CALIBRATION_AND_VISUAL_BA.md) — Hand-eye extrinsic calibration, Viterbi 15 Hz exposure re-timing, LiDAR-anchored visual bundle adjustment with forward/return loop closures, and frame filtering (`63.6 px → 1.02 px` held-out error).
+1. [`DATA_PREPROCESSING_AND_MASKING.md`](method/DATA_PREPROCESSING_AND_MASKING.md) — ROS 2 bag extraction, offline FAST-LIO2, `plumb_bob` undistortion, static robot masking, and RGB-D vs. 100% RGB-D-free LiDAR dataset preparation.
+2. [`POSE_CALIBRATION_AND_VISUAL_BA.md`](method/POSE_CALIBRATION_AND_VISUAL_BA.md) — Hand-eye extrinsic calibration, Viterbi 15 Hz exposure re-timing, LiDAR-anchored visual bundle adjustment with forward/return loop closures, and frame filtering (`63.6 px → 1.02 px` held-out error).
+3. [`GAUSSIAN_SURFACE_RECONSTRUCTION.md`](method/GAUSSIAN_SURFACE_RECONSTRUCTION.md) — Official PGSR (close-standoff fixes + `10×` scale + unbiased ray–plane depth), official `gsplat` 2DGS, LiDAR + `YOSO-Normal` supervision (no RGB-D) vs. RGB-D (`λ=20`), and TSDF surface meshing.
+4. [`SEAM_DETECTION_AND_EVALUATION.md`](method/SEAM_DETECTION_AND_EVALUATION.md) — V4 seam detector on rendered depth, 3D weld-plane pseudo-GT oracle, row-wise seam metric, stability analysis, and edge-gated 2D-ridge hybrid fusion.
 
 ## 2. Original IROS 2026 Paper & Baseline (`doc/iros_paper/`)
 Reference materials from the original HERO 2.1 IROS 2026 submission (1D depth-based weld-seam centerline detection & synthetic ribbon).

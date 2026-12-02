@@ -2,6 +2,8 @@
 
 This document explains how we produce sub-pixel-consistent, metric 6-DoF camera poses for 3DGS / 2DGS / PGSR reconstruction without running COLMAP SfM.
 
+see: https://chatgpt.com/c/6b104da7-766c-83ec-b1c7-d0cae16a5a0f
+
 All implementation scripts live in `experiments/20261125_handeye_extrinsic_calib/`.
 
 ---
